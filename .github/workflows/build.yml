@@ -85,9 +85,9 @@ jobs:
           import os, pathlib, re
           p = pathlib.Path('patches/misc/build-support.patch'); t = p.read_text()
           if os.environ.get('TG_API_ID'):
-              t = re.sub(r'APP_ID = \d+', 'APP_ID = ' + os.environ['TG_API_ID'], t)
+              t = re.sub(r'(?m)^(\+.*APP_ID = )\d+', r'\g<1>' + os.environ['TG_API_ID'], t)
           if os.environ.get('TG_API_HASH'):
-              t = re.sub(r'APP_HASH = "[0-9a-fA-F]+"', 'APP_HASH = "' + os.environ['TG_API_HASH'] + '"', t)
+              t = re.sub(r'(?m)^(\+.*APP_HASH = ")[0-9a-fA-F]+"', r'\g<1>' + os.environ['TG_API_HASH'] + '"', t)
           p.write_text(t)
           print('api credentials injected:', bool(os.environ.get('TG_API_ID')))
           PYEOF
