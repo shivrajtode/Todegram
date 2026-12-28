@@ -296,7 +296,7 @@ object InuConfig {
     val SORT_ALBUMS_BY_SIZE = BoolItem("sort_albums_by_size", true)
 
     @JvmField
-    val DOWNLOAD_DIRECTORY = StringItem("download_directory", "Inugram")
+    val DOWNLOAD_DIRECTORY = StringItem("download_directory", "Todegram")
 
     @JvmField
     val AUTO_DISABLE_PROXY_ON_VPN = BoolItem("auto_disable_proxy_on_vpn", false)
@@ -966,7 +966,7 @@ object InuConfig {
     @JvmField
     val MAP_PREVIEW_PROVIDER = MapPreviewProviderItem()
 
-    class UpdatesEnabledItem : BoolItem("updates_enabled", true, exportable = false) {
+    class UpdatesEnabledItem : BoolItem("updates_enabled", false, exportable = false) {
         override fun read(prefs: SharedPreferences): Boolean {
             // compat, remove after a few months
             if (!prefs.contains(key) && prefs.contains("update_channel")) {

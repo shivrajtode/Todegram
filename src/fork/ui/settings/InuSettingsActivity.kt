@@ -1,12 +1,18 @@
 package desu.inugram.ui.settings
 
 import android.content.Context
+import android.text.InputType
+import android.widget.EditText
+import android.widget.LinearLayout
 import android.view.View
 import desu.inugram.SearchRegistry
 import desu.inugram.helpers.InuUtils
 import desu.inugram.helpers.SafeModeHelper
 import desu.inugram.helpers.update.UpdateHelper
+import org.telegram.messenger.AndroidUtilities.dp
 import org.telegram.messenger.LocaleController
+import org.telegram.messenger.browser.Browser
+import org.telegram.ui.ActionBar.AlertDialog
 import org.telegram.messenger.R
 import org.telegram.ui.ActionBar.Theme
 import org.telegram.ui.Components.UItem
@@ -52,7 +58,15 @@ class InuSettingsActivity : SettingsPageActivity() {
                 }
             )
         )
-        items.add(UItem.asShadow(null))
+        items.add(
+            UItem.asButton(
+                BUTTON_DOWNLOAD_BY_LINK,
+                R.drawable.msg_download,
+                LocaleController.getString(R.string.InuDownloadByLink),
+                LocaleController.getString(R.string.InuDownloadByLinkHint),
+            )
+        )
+        items.add(UItem.asShadow(LocaleController.getString(R.string.InuDownloadByLinkInfo)))
 
         items.add(UItem.asHeader(LocaleController.getString(R.string.InuAppearance)))
         items.add(
@@ -152,6 +166,7 @@ class InuSettingsActivity : SettingsPageActivity() {
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
         when (item.id) {
             BUTTON_WHATS_NEW -> presentFragment(WhatsNewActivity())
+            BUTTON_DOWNLOAD_BY_LINK -> showDownloadByLinkDialog()
             BUTTON_GENERAL -> presentFragment(AppearanceSettingsActivity())
             BUTTON_CHATS -> presentFragment(ChatsSettingsActivity())
             BUTTON_MESSAGES -> presentFragment(MessagesSettingsActivity())
@@ -169,9 +184,40 @@ class InuSettingsActivity : SettingsPageActivity() {
         }
     }
 
+    private fun showDownloadByLinkDialog() {
+        val ctx = context ?: return
+        val container = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(24), dp(8), dp(24), 0)
+        }
+        val input = EditText(ctx).apply {
+            setTextColor(Theme.getColor(Theme.key_dialogTextBlack))
+            setHintTextColor(Theme.getColor(Theme.key_dialogTextHint))
+            hint = LocaleController.getString(R.string.InuDownloadByLinkHint)
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
+            isSingleLine = true
+            textSize = 16f
+        }
+        container.addView(input, LinearLayout.LayoutParams(-1, -2))
+        val builder = AlertDialog.Builder(ctx)
+            .setTitle(LocaleController.getString(R.string.InuDownloadByLink))
+            .setView(container)
+            .setPositiveButton(LocaleController.getString(R.string.OK)) { _, _ ->
+                var link = input.text.toString().trim()
+                if (link.isEmpty()) return@setPositiveButton
+                if (!link.startsWith("http://") && !link.startsWith("https://") && !link.startsWith("tg://")) {
+                    link = "https://" + link
+                }
+                Browser.openUrl(ctx, link)
+            }
+            .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
+        showDialog(builder.create())
+    }
+
     companion object {
         private val SAFE_MODE_BANNER = InuUtils.generateId()
         private val BUTTON_WHATS_NEW = InuUtils.generateId()
+        private val BUTTON_DOWNLOAD_BY_LINK = InuUtils.generateId()
         private val BUTTON_GENERAL = InuUtils.generateId()
         private val BUTTON_CHATS = InuUtils.generateId()
         private val BUTTON_MESSAGES = InuUtils.generateId()
