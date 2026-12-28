@@ -76,6 +76,22 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: inject api credentials
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+        run: |
+          python3 - <<'PYEOF'
+          import os, pathlib, re
+          p = pathlib.Path('patches/misc/build-support.patch'); t = p.read_text()
+          if os.environ.get('TG_API_ID'):
+              t = re.sub(r'APP_ID = \d+', 'APP_ID = ' + os.environ['TG_API_ID'], t)
+          if os.environ.get('TG_API_HASH'):
+              t = re.sub(r'APP_HASH = "[0-9a-fA-F]+"', 'APP_HASH = "' + os.environ['TG_API_HASH'] + '"', t)
+          p.write_text(t)
+          print('api credentials injected:', bool(os.environ.get('TG_API_ID')))
+          PYEOF
+
       - name: configure git identity
         run: |
           git config --global user.email ci@todegram
