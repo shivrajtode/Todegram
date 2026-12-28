@@ -9,7 +9,7 @@ import desu.inugram.SearchRegistry
 import desu.inugram.helpers.InuUtils
 import desu.inugram.helpers.SafeModeHelper
 import desu.inugram.helpers.update.UpdateHelper
-import org.telegram.messenger.AndroidUtilities.dp
+import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.browser.Browser
 import org.telegram.ui.ActionBar.AlertDialog
@@ -188,7 +188,7 @@ class InuSettingsActivity : SettingsPageActivity() {
         val ctx = context ?: return
         val container = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(24), dp(8), dp(24), 0)
+            setPadding(AndroidUtilities.dp(24f), AndroidUtilities.dp(8f), AndroidUtilities.dp(24f), 0)
         }
         val input = EditText(ctx).apply {
             setTextColor(Theme.getColor(Theme.key_dialogTextBlack))
