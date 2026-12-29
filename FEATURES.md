@@ -26,6 +26,7 @@ most things are toggleable in `Settings → Inugram`, with sensible opinionated 
 - notification icon: Telegram (default) or Inugram
 - 🐶 animated splash screen follows the selected app icon (20 Todegram icons, Android 12+)
 - ⬇️ Download by Link at the top of Chats: paste a public or private t.me message link and the file downloads directly at full speed, with download history
+- 🧩 `SfModuleEntry` bridge so Super Flasher can load Todegram.apk as a module (full in-process UI hosting still needs plugin-framework work)
 - show seconds in timestamps
 - override Telegram's detected device performance class
 - 🐶 disable animated avatars in chats independently of video autoplay from Power Saving → Effects in chats
