@@ -151,7 +151,7 @@ index 0000000..0000000 100644
      public static String getServerString(String key) {
 -        String value = getInstance().localizationExternal.getByResName(key);
 +        String value = desu.inugram.helpers.LocaleHelper.getLocalString(key);
-+        if (value == null) value = getInstance().localizationExternal.getByResName(key);
++        if (value == null) value = desu.inugram.helpers.LocaleHelper.brandify(getInstance().localizationExternal.getByResName(key));
          if (value == null) {
              value = getInstance().getLocalizedString(key);
          }
@@ -168,13 +168,14 @@ index 0000000..0000000 100644
          if (BuildVars.USE_CLOUD_STRINGS) {
              value = localizationExternal.getByResNameOrResId(context, key, stringRes);
 @@ -4802,7 +4806,12 @@ public class LocaleController {
-             return value;
+-            return value;
++            return desu.inugram.helpers.LocaleHelper.brandify(value);
          }
  
 -        return localizationInternal.getByResName(fallback);
 +        value = localizationInternal.getByResName(fallback);
 +        if (value != null) {
-+            return value;
++            return desu.inugram.helpers.LocaleHelper.brandify(value);
 +        }
 +
 +        return desu.inugram.helpers.LocaleHelper.getResourceString(stringRes, fallback);

@@ -21,6 +21,7 @@ object DialogsFabHelper {
         NEW_STORY(2, R.string.InuDialogsFabActionNewStory, R.drawable.outline_fab_story_24),
         OPEN_SEARCH(3, R.string.InuDialogsFabActionOpenSearch, R.drawable.outline_header_search),
         SAVED_MESSAGES(4, R.string.InuDialogsFabActionSavedMessages, R.drawable.outline_saved_24),
+        DOWNLOAD_BY_LINK(5, R.string.InuDownloadByLink, R.drawable.msg_download),
         ;
 
         fun label(): CharSequence = LocaleController.getString(labelRes)
@@ -65,6 +66,7 @@ object DialogsFabHelper {
             Action.NEW_MESSAGE -> activity.openWriteContacts()
             Action.NEW_STORY -> activity.openStoriesRecorder()
             Action.OPEN_SEARCH -> activity.searchItem?.performClick()
+            Action.DOWNLOAD_BY_LINK -> desu.inugram.helpers.DownloadByLinkHelper.show(activity)
             Action.SAVED_MESSAGES -> {
                 val args = Bundle()
                 args.putLong("user_id", UserConfig.getInstance(activity.currentAccount).clientUserId)

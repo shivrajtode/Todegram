@@ -148,9 +148,15 @@ class BehaviorSettingsActivity : SettingsPageActivity() {
         )
         items.add(
             UItem.asCheck(
-                TOGGLE_FASTER_DOWNLOADS,
-                LocaleController.getString(R.string.InuFasterDownloads),
-            ).setChecked(InuConfig.FASTER_DOWNLOADS.value)
+                TOGGLE_ULTRA_FAST_DOWNLOAD,
+                LocaleController.getString(R.string.InuUltraFastDownload),
+            ).setChecked(InuConfig.ULTRA_FAST_DOWNLOAD.value)
+        )
+        items.add(
+            UItem.asCheck(
+                TOGGLE_SMOOTH_MODE,
+                LocaleController.getString(R.string.InuSmoothMode),
+            ).setChecked(InuConfig.SMOOTH_MODE.value)
         )
         items.add(
             UItem.asCheck(
@@ -291,9 +297,15 @@ class BehaviorSettingsActivity : SettingsPageActivity() {
                 ProxyVpnHelper.reconcile()
             }
 
-            TOGGLE_FASTER_DOWNLOADS -> {
-                val new = InuConfig.FASTER_DOWNLOADS.toggle()
+            TOGGLE_ULTRA_FAST_DOWNLOAD -> {
+                val new = InuConfig.ULTRA_FAST_DOWNLOAD.toggle()
                 (view as? TextCheckCell)?.isChecked = new
+            }
+
+            TOGGLE_SMOOTH_MODE -> {
+                val new = InuConfig.SMOOTH_MODE.toggle()
+                (view as? TextCheckCell)?.isChecked = new
+                InuConfig.ANIMATION_SPEED.value = if (new) 1.5f else 1.0f
             }
 
             TOGGLE_FASTER_UPLOADS -> {
@@ -432,8 +444,9 @@ class BehaviorSettingsActivity : SettingsPageActivity() {
         private val TOGGLE_SEND_MP4_DOCUMENT_AS_VIDEO = InuUtils.generateId()
         private val BUTTON_WEB_PREVIEW_REPLACEMENTS = InuUtils.generateId()
         private val TOGGLE_AUTO_DISABLE_PROXY_ON_VPN = InuUtils.generateId()
-        private val TOGGLE_FASTER_DOWNLOADS = InuUtils.generateId()
+        private val TOGGLE_ULTRA_FAST_DOWNLOAD = InuUtils.generateId()
         private val TOGGLE_FASTER_UPLOADS = InuUtils.generateId()
+        private val TOGGLE_SMOOTH_MODE = InuUtils.generateId()
         private val SECTION_DELETE_FOR_BOTH = InuUtils.generateId()
         private val BUTTON_MAP_PROVIDER = InuUtils.generateId()
         private val BUTTON_MAP_PREVIEW_PROVIDER = InuUtils.generateId()
@@ -473,7 +486,7 @@ class BehaviorSettingsActivity : SettingsPageActivity() {
                 SearchRegistry.Entry("download-directory", R.string.InuDownloadDirectory, BUTTON_DOWNLOAD_DIRECTORY),
                 SearchRegistry.Entry("web-preview-replacements", R.string.InuWebPreviewReplacements, BUTTON_WEB_PREVIEW_REPLACEMENTS),
                 SearchRegistry.Entry("auto-disable-proxy-on-vpn", R.string.InuAutoDisableProxyOnVpn, TOGGLE_AUTO_DISABLE_PROXY_ON_VPN),
-                SearchRegistry.Entry("faster-downloads", R.string.InuFasterDownloads, TOGGLE_FASTER_DOWNLOADS),
+                SearchRegistry.Entry("ultra-fast-download", R.string.InuUltraFastDownload, TOGGLE_ULTRA_FAST_DOWNLOAD),
                 SearchRegistry.Entry("faster-uploads", R.string.InuFasterUploads, TOGGLE_FASTER_UPLOADS),
                 SearchRegistry.Entry("delete-for-both", R.string.InuDeleteForBoth, SECTION_DELETE_FOR_BOTH),
                 SearchRegistry.Entry("map-provider", R.string.InuMapProvider, BUTTON_MAP_PROVIDER),

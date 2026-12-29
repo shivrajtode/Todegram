@@ -152,6 +152,14 @@ class PluginsActivity : SettingsPageActivity() {
         )
 
         items.add(UItem.asShadow(null))
+        items.add(
+            UItem.asButton(
+                BUTTON_PLUGINS_CHANNEL,
+                R.drawable.msg_channel,
+                LocaleController.getString(R.string.InuPluginsChannel),
+                LocaleController.getString(R.string.InuPluginsChannelInfo),
+            )
+        )
         items.add(UItem.asButton(BUTTON_REPOS, R.drawable.msg_channel, LocaleController.getString(R.string.InuPluginRepos)))
         items.add(
             UItem.asButton(
@@ -262,6 +270,7 @@ class PluginsActivity : SettingsPageActivity() {
                 }
             }
             BUTTON_LOAD -> launchLoad()
+            BUTTON_PLUGINS_CHANNEL -> org.telegram.messenger.browser.Browser.openUrl(context, "https://t.me/entinyGramPlugins")
             BUTTON_REPOS -> presentFragment(PluginReposActivity())
             // plugin rows handle their own clicks (see PluginRow's background comment)
         }
@@ -353,6 +362,7 @@ class PluginsActivity : SettingsPageActivity() {
         val ENGINE_TOGGLE = InuUtils.generateId()
         private val BUTTON_LOAD = InuUtils.generateId()
         private val BUTTON_REPOS = InuUtils.generateId()
+        private val BUTTON_PLUGINS_CHANNEL = InuUtils.generateId()
         private val SAFE_MODE_BANNER = InuUtils.generateId()
         private val DEV_BANNER = InuUtils.generateId()
         private val DEV_TOGGLE = InuUtils.generateId()

@@ -209,21 +209,7 @@ class AboutActivity : SettingsPageActivity(), NotificationCenter.NotificationCen
         }
     }
 
-    private fun updateInfoLabel(): CharSequence {
-        if (BuildConfig.INU_BUILD_TYPE == "debug") return lastCheckLabel()
-        val build = LocaleController.getString(
-            if (BuildConfig.INU_PLUGINLESS) R.string.InuUpdateBuildPluginlessInfo
-            else R.string.InuUpdateBuildFullInfo
-        )
-        return TextUtils.concat(
-            AndroidUtilities.replaceArrows(
-                AndroidUtilities.replaceSingleTag(build) { confirmVariantSwitch() },
-                true,
-            ),
-            "\n",
-            lastCheckLabel(),
-        )
-    }
+    private fun updateInfoLabel(): CharSequence = lastCheckLabel()
 
     private var variantSwitch: UpdateHelper.VariantSwitch? = null
     private var isPreparingVariantSwitch = false

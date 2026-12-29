@@ -30,6 +30,12 @@ object LocaleHelper {
     }
 
     @JvmStatic
+    fun brandify(value: String?): String? {
+        if (value == null || ParanoiaHelper.isDisguised()) return value
+        return value.replace("Telegram", "Todegram").replace("Inugram", "Todegram")
+    }
+
+    @JvmStatic
     fun getLocalString(key: String?, res: Int): String? {
         val name = key ?: getResourceName(res)
         if (!isLocalOnlyString(name)) return null
@@ -37,7 +43,7 @@ object LocaleHelper {
         val ctx = ApplicationLoader.applicationContext ?: return null
         val id = if (res != 0) res else ctx.resources.getIdentifier(name, "string", ctx.packageName)
         if (id == 0) return null
-        return resolve { it.getString(id) } ?: getResourceString(id, null)
+        return brandify(resolve { it.getString(id) } ?: getResourceString(id, null))
     }
 
     @JvmStatic
@@ -56,7 +62,7 @@ object LocaleHelper {
         getLocalString(fallback)?.let { return it }
         if (res == 0) return null
         return try {
-            ApplicationLoader.applicationContext.getString(res)
+            brandify(ApplicationLoader.applicationContext.getString(res))
         } catch (_: Exception) {
             null
         }

@@ -341,7 +341,7 @@ object InuConfig {
     val DIALOGS_FAB_MAIN_ACTION = IntItem("dialogs_fab_main_action", 1)
 
     @JvmField
-    val DIALOGS_FAB_SECONDARY_ACTION = IntItem("dialogs_fab_secondary_action", 2)
+    val DIALOGS_FAB_SECONDARY_ACTION = IntItem("dialogs_fab_secondary_action", 5)
 
     @JvmField
     val DIALOGS_FAB_HIDE_ON_SCROLL = BoolItem("dialogs_fab_hide_on_scroll", true)
@@ -1046,7 +1046,10 @@ object InuConfig {
     val ACCOUNT_SWITCH_SHORTCUT = BoolItem("account_switch_shortcut", false)
 
     @JvmField
-    val FASTER_DOWNLOADS = BoolItem("faster_downloads", true)
+    val ULTRA_FAST_DOWNLOAD = BoolItem("ultra_fast_download", true)
+
+    @JvmField
+    val SMOOTH_MODE = BoolItem("smooth_mode", false)
 
     @JvmField
     val FASTER_UPLOADS = BoolItem("faster_uploads", true)

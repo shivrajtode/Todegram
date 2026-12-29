@@ -166,7 +166,7 @@ class InuSettingsActivity : SettingsPageActivity() {
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
         when (item.id) {
             BUTTON_WHATS_NEW -> presentFragment(WhatsNewActivity())
-            BUTTON_DOWNLOAD_BY_LINK -> showDownloadByLinkDialog()
+            BUTTON_DOWNLOAD_BY_LINK -> desu.inugram.helpers.DownloadByLinkHelper.show(this)
             BUTTON_GENERAL -> presentFragment(AppearanceSettingsActivity())
             BUTTON_CHATS -> presentFragment(ChatsSettingsActivity())
             BUTTON_MESSAGES -> presentFragment(MessagesSettingsActivity())
@@ -182,36 +182,6 @@ class InuSettingsActivity : SettingsPageActivity() {
             BUTTON_ABOUT -> presentFragment(AboutActivity())
             BUTTON_BACKUP -> presentFragment(BackupSettingsActivity())
         }
-    }
-
-    private fun showDownloadByLinkDialog() {
-        val ctx = context ?: return
-        val container = LinearLayout(ctx).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(AndroidUtilities.dp(24f), AndroidUtilities.dp(8f), AndroidUtilities.dp(24f), 0)
-        }
-        val input = EditText(ctx).apply {
-            setTextColor(Theme.getColor(Theme.key_dialogTextBlack))
-            setHintTextColor(Theme.getColor(Theme.key_dialogTextHint))
-            hint = LocaleController.getString(R.string.InuDownloadByLinkHint)
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
-            isSingleLine = true
-            textSize = 16f
-        }
-        container.addView(input, LinearLayout.LayoutParams(-1, -2))
-        val builder = AlertDialog.Builder(ctx)
-            .setTitle(LocaleController.getString(R.string.InuDownloadByLink))
-            .setView(container)
-            .setPositiveButton(LocaleController.getString(R.string.OK)) { _, _ ->
-                var link = input.text.toString().trim()
-                if (link.isEmpty()) return@setPositiveButton
-                if (!link.startsWith("http://") && !link.startsWith("https://") && !link.startsWith("tg://")) {
-                    link = "https://" + link
-                }
-                Browser.openUrl(ctx, link)
-            }
-            .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
-        showDialog(builder.create())
     }
 
     companion object {

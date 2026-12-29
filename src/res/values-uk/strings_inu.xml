@@ -7,9 +7,9 @@
     <string name="InuNavigationDrawer">Бічна панель (Drawer)</string>
     <string name="InuDrawerBackGesture">Відкривати панель жестом «Назад»</string>
     <string name="InuDrawerBackGestureInfo">Свайп назад від лівого краю списку чатів відкриває бічну панель замість виходу з додатка.</string>
-    <string name="InuSettings">Налаштування Inugram</string>
-    <string name="InuSettingNotFound">Це налаштування недоступне в цій версії Inugram</string>
-    <string name="InuSettingsInfo">що робить цей песик?</string>
+    <string name="InuSettings">Налаштування Todegram</string>
+    <string name="InuSettingNotFound">Це налаштування недоступне в цій версії Todegram</string>
+    <string name="InuSettingsInfo">Fast, smooth and full of features</string>
     <string name="InuExperimental">Експериментальне</string>
     <string name="InuGeneral">Загальні</string>
     <string name="InuMiscellaneous">Різне</string>
@@ -274,7 +274,7 @@
     <string name="InuConfirmReactionText">Надіслати %1$s реакцію у **%2$s**?</string>
     <string name="InuNotificationIcon">Іконка сповіщень</string>
     <string name="InuNotificationIconTelegram">Telegram</string>
-    <string name="InuNotificationIconInugram">Inugram</string>
+    <string name="InuNotificationIconTodegram">Todegram</string>
     <string name="InuDisableChatBubbles">Вимкнути бульбашки сповіщень Android</string>
     <string name="InuKeepChatsInStack">Залишати попередні чати відкритими</string>
     <string name="InuKeepChatsInStackInfo">Відкриття іншого чату не закриватиме попередні</string>
@@ -564,7 +564,7 @@
     <string name="InuCodeLanguage">Мова коду</string>
     <string name="InuBuildFull">Повна</string>
     <string name="InuBuildPluginless">Без плагінів</string>
-    <string name="InuVersion">Inugram v%1$s (%4$s, на основі %2$s, збірка %3$s)</string>
+    <string name="InuVersion">Todegram v%1$s (%4$s, на основі %2$s, збірка %3$s)</string>
     <string name="InuSearchFilter">Фільтр за типом медіа</string>
     <string name="InuSearchFilterPhotos">Фото</string>
     <string name="InuSearchFilterVideos">Відео</string>
@@ -619,7 +619,7 @@
     <string name="InuWhatsNewBadge">Нове</string>
     <string name="InuWhatsNewDontShowAgain">Більше не показувати</string>
     <string name="InuWhatsNewDisabled">Список змін більше не показуватиметься</string>
-    <string name="InuWhatsNewDisabledInfo">Його завжди можна відкрити в **Налаштуваннях Inugram › Що нового**</string>
+    <string name="InuWhatsNewDisabledInfo">Його завжди можна відкрити в **Налаштуваннях Todegram › Що нового**</string>
     <string name="InuRefetchWebPreview">Оновити прев\'ю посилання</string>
     <string name="InuSendStickers">Надсилати наліпки</string>
     <string name="InuSendGifs">Надсилати GIF</string>
@@ -648,11 +648,11 @@
     <string name="InuBackupImportSheetCancel">Ні, залишити як є</string>
     <string name="InuBackupSettings">Резервне копіювання та скидання</string>
     <string name="InuBackupReset">Скинути налаштування</string>
-    <string name="InuBackupResetConfirm">Усі налаштування Inugram буде скинуто до значень за замовчуванням. Ваші чати, акаунти та власні налаштування Telegram залишаться незмінними.\n\nЦю дію неможливо скасувати.</string>
+    <string name="InuBackupResetConfirm">Усі налаштування Todegram буде скинуто до значень за замовчуванням. Ваші чати, акаунти та власні налаштування Telegram залишаться незмінними.\n\nЦю дію неможливо скасувати.</string>
     <string name="InuBackupResetSuccess">Скинуто %1$d налаштувань</string>
     <string name="InuBackupResetNoChanges">Налаштування вже мають значення за замовчуванням</string>
     <string name="InuCloudSync">Хмарна синхронізація</string>
-    <string name="InuCloudSyncDesc">Збережіть налаштування Inugram у хмарі Telegram та відновіть їх на іншому пристрої.\n\nВикористовується [CloudStorage API](https://core.telegram.org/bots/webapps#cloudstorage), ваші дані ніколи не надсилаються на наші сервери.</string>
+    <string name="InuCloudSyncDesc">Збережіть налаштування Todegram у хмарі Telegram та відновіть їх на іншому пристрої.\n\nВикористовується [CloudStorage API](https://core.telegram.org/bots/webapps#cloudstorage), ваші дані ніколи не надсилаються на наші сервери.</string>
     <string name="InuCloudSyncNow">Синхронізувати зараз</string>
     <string name="InuCloudSyncing">Синхронізація…</string>
     <string name="InuCloudRestore">Відновити з хмари</string>
@@ -705,7 +705,7 @@
     <string name="InuSendWithoutPack">Надіслати без набору</string>
     <string name="InuPasscode">Код-пароль</string>
     <string name="InuPasscodeNeeded">Спочатку налаштуйте код-пароль Telegram.</string>
-    <string name="InuPasscodeShowInSettings">Показувати в налаштуваннях Inugram</string>
+    <string name="InuPasscodeShowInSettings">Показувати в налаштуваннях Todegram</string>
     <string name="InuPasscodeShowInSettingsInfo">Якщо вимкнено, цю сторінку можна відкрити **лише** за посиланням нижче. Збережіть його зараз — після створення воно не змінюється.</string>
     <string name="InuPasscodeAccountsInfo">Кожен акаунт може мати свій код-пароль. Введення його на екрані розблокування переключає на цей акаунт.</string>
     <string name="InuPasscodeStateNone">Не налаштовано</string>
@@ -758,7 +758,7 @@
     <string name="InuGoToMessagePrompt">ID повідомлення</string>
     <string name="InuPrivacySecurity">Конфіденційність і безпека</string>
     <string name="InuPerAccountPasscode">Код-пароль для кожного акаунта</string>
-    <string name="InuHideInugramSettings">Приховати налаштування Inugram</string>
+    <string name="InuHideTodegramSettings">Приховати налаштування Todegram</string>
     <string name="InuParanoiaDisableNotifications">Вимкнути сповіщення</string>
     <string name="InuParanoiaHideOtherAccounts">Приховати інші акаунти</string>
     <string name="InuParanoiaHideFolders">Приховати папки</string>
@@ -766,7 +766,7 @@
     <string name="InuParanoiaHideStars">Приховати Telegram Stars</string>
     <string name="InuParanoiaHideGram">Приховати GRAM</string>
     <string name="InuParanoiaDisguise">Маскування під Telegram</string>
-    <string name="InuParanoiaDisguiseInfo">Змінюються лише значок та назва у лаунчері. Через обмеження Android сповіщення та назва всередині додатка все одно показують «Inugram».</string>
+    <string name="InuParanoiaDisguiseInfo">Змінюються лише значок та назва у лаунчері. Через обмеження Android сповіщення та назва всередині додатка все одно показують «Todegram».</string>
     <string name="InuDisguiseName" translatable="false">Telegram</string>
     <string name="InuParanoiaMode">Режим параної</string>
     <string name="InuParanoiaModeInfo">Режим параної дозволяє підготуватися до перевірки телефона сторонніми: він приховує будь-які небажані чати та, за бажанням, маскує додаток під офіційний клієнт.</string>
@@ -793,18 +793,18 @@
     <string name="InuBotSettings">Налаштування ботів</string>
     <string name="InuBotHelp">Допомога по ботах</string>
     <string name="InuSimulateOom">Симулювати збій нестачі пам\'яті (OOM)</string>
-    <string name="InuCrashTitle">Inugram аварійно завершив роботу минулого разу</string>
-    <string name="InuCrashTitleOom">В Inugram закінчилася пам\'ять</string>
+    <string name="InuCrashTitle">Todegram аварійно завершив роботу минулого разу</string>
+    <string name="InuCrashTitleOom">В Todegram закінчилася пам\'ять</string>
     <string name="InuCrashDesc">Перепрошуємо за це. Ви можете надіслати звіт про збій розробнику, щоб допомогти усунути проблему.</string>
     <string name="InuCrashDescOom">Перепрошуємо. Звичайні журнали збоїв мало чим допоможуть у разі вичерпання пам\'яті — натомість потрібен дамп купи (heap dump).</string>
     <string name="InuCrashDescHeapDump">Також збережено дамп купи. НЕ ДІЛІТЬСЯ НИМ! Він містить особисті дані! За бажанням ви можете переглянути його самостійно та поділитися знахідками — це дуже допоможе.</string>
-    <string name="InuCrashOomEnableLogs">Увімкніть режим налагодження в Налаштуваннях Inugram > Про додаток, щоб створювати дамп купи (heap dump) у разі кожного наступного OOM.</string>
+    <string name="InuCrashOomEnableLogs">Увімкніть режим налагодження в Налаштуваннях Todegram > Про додаток, щоб створювати дамп купи (heap dump) у разі кожного наступного OOM.</string>
     <string name="InuCrashPluginHooks">Під час збою працювали хуки плагінів, причиною може бути один із них:</string>
     <string name="InuCrashShare">Поділитися звітом про збій</string>
     <string name="InuCrashShareHeapDump">Зберегти дамп купи</string>
     <string name="InuCrashDiscard">Скасувати</string>
     <string name="InuCrashChannel">Відновлення після збою</string>
-    <string name="InuCrashNotifTitle">Inugram аварійно завершив роботу</string>
+    <string name="InuCrashNotifTitle">Todegram аварійно завершив роботу</string>
     <string name="InuCrashNotifText">Натисніть для перезапуску</string>
     <string name="InuLogs">Відладка</string>
     <string name="InuLogsEnabled">Режим налагодження</string>
@@ -1053,7 +1053,7 @@
     <string name="InuPluginsErrorNoManifest">Некоректний плагін (відсутній заголовок метаданих)</string>
     <string name="InuPluginsErrorRead">Не вдалося прочитати вибраний файл</string>
     <string name="InuPluginsErrorWrite">Не вдалося зберегти файл плагіна</string>
-    <string name="InuPluginsErrorApiVersion">Потрібна новіша версія Inugram (API плагінів %1$d, у цьому додатку — %2$d)</string>
+    <string name="InuPluginsErrorApiVersion">Потрібна новіша версія Todegram (API плагінів %1$d, у цьому додатку — %2$d)</string>
     <string name="InuPluginsErrorPlatform">Плагін не призначений для цієї платформи (потрібна %1$s)</string>
     <string name="InuPluginsErrorBadGrant">Запитано недійсні дозволи (%1$s)</string>
     <string name="InuPluginsErrorBadAssets">Недійсні вбудовані файли (%1$s)</string>

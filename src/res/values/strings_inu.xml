@@ -9,7 +9,7 @@
     <string name="InuDrawerBackGestureInfo">Swiping back from the left edge of the chat list opens the drawer instead of leaving the app.</string>
     <string name="InuSettings">Todegram Settings</string>
     <string name="InuSettingNotFound">This setting is not available in this version of Todegram</string>
-    <string name="InuSettingsInfo">what the dog doin?</string>
+    <string name="InuSettingsInfo">Fast, smooth and full of features</string>
     <string name="InuExperimental">Experimental</string>
     <string name="InuGeneral">General</string>
     <string name="InuMiscellaneous">Miscellaneous</string>
@@ -619,8 +619,8 @@
     <string name="InuUpdates">Updates</string>
     <string name="InuUpdatesEnabled">Check for updates automatically</string>
     <string name="InuUpdateCheckNow">Check now</string>
-    <string name="InuUpdateBuildFullInfo">You are on the full build. **Switch to pluginless >**</string>
-    <string name="InuUpdateBuildPluginlessInfo">You are on the pluginless build. **Switch to full >**</string>
+    <string name="InuUpdateBuildFullInfo">You are on the full build with plugins.</string>
+    <string name="InuUpdateBuildPluginlessInfo">You are on the full build with plugins.</string>
     <string name="InuSwitchConfirmFull">Switch to the full build?</string>
     <string name="InuSwitchConfirmPluginless">Switch to the pluginless build?</string>
     <string name="InuSwitchPreparing">Finding build</string>
@@ -704,9 +704,9 @@
         <item quantity="one">%1$d proxy imported</item>
         <item quantity="other">%1$d proxies imported</item>
     </plurals>
-    <string name="InuFasterDownloads">Faster downloads</string>
+    <string name="InuUltraFastDownload">Ultra Fast Download</string>
     <string name="InuFasterUploads">Faster uploads</string>
-    <string name="InuFasterTransfersInfo">Bumps chunk size and parallel request count. May improve throughput, but may also cause the adverse effect (especially for non-Premium users)</string>
+    <string name="InuFasterTransfersInfo">Ultra Fast Download uses bigger chunks and many parallel requests for maximum speed. May use more data/battery on slow networks.</string>
     <string name="InuSendMp4DocumentAsVideo">Send MP4 documents as videos</string>
     <string name="InuSendMp4DocumentAsVideoInfo">MP4 files attached through Files are sent as playable videos without conversion</string>
     <string name="InuSortAlbumsBySize">Sort albums by size</string>
@@ -886,7 +886,9 @@
     <string name="InuMinimize">Minimize</string>
 
     <string name="InuPlugins">Plugins</string>
-    <string name="InuPluginsInfo">Plugins are user-made scripts that extend the app. Only install plugins from sources you trust.</string>
+    <string name="InuPluginsInfo">Plugins are user-made scripts that extend the app. Only install plugins from sources you trust. Download plugins from the entinyGram Plugins channel below.</string>
+    <string name="InuPluginsChannel">entinyGram Plugins channel</string>
+    <string name="InuPluginsChannelInfo">Tap to open and download plugins</string>
     <string name="InuPluginsEnableEngine">Enable plugins</string>
     <string name="InuPluginsEnableEngineInfo">Run installed plugins on startup</string>
     <string name="InuPluginsEngineDisabled">Plugins are currently disabled\n\nEnable them in settings to install this plugin</string>
@@ -1096,6 +1098,8 @@
     <string name="InuCrossAccountForwardDone">Forwarded via %1$s</string>
     <string name="InuCrossAccountForwardFailed">Couldn\'t forward via %1$s: %2$s</string>
     <string name="InuCrossAccountForwardNotDelivered">messages didn\'t reach the other account</string>
+    <string name="InuSmoothMode">Smooth Mode</string>
+    <string name="InuSmoothModeInfo">Faster animations and lighter effects for a smoother app</string>
     <string name="InuDownloadByLink">Download by Link</string>
     <string name="InuDownloadByLinkHint">Paste a t.me message link</string>
     <string name="InuDownloadByLinkInfo">Paste a public or private message link. Todegram opens the message inside the app so you can download its file at full speed.</string>
