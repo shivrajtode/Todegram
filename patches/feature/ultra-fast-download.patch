@@ -11,10 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperatio
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java
-@@ -299,7 +299,7 @@ public class FileLoadOperation {
-     }
- 
-     private void updateParams() {
+@@ -302,4 +302,4 @@
 -        if ((preloadPrefixSize > 0 || MessagesController.getInstance(currentAccount).config.getfileExperimentalParams.get() || desu.inugram.InuConfig.ULTRA_FAST_DOWNLOAD.getValue()) && !forceSmallChunk) {
 -            downloadChunkSizeBig = 1024 * 512;
 -            maxDownloadRequests = 8;
