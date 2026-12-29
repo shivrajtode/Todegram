@@ -24,7 +24,8 @@ most things are toggleable in `Settings → Inugram`, with sensible opinionated 
 - 🐶 classic ui mode for folders bar, shared media tabs, global search, chat elements, photo viewer and screen headers (reverts the >12.6 "liquid glass" look)
 - icon packs: stackable `.icons` packs (svg/png/webp icons and `lottie:` animations + metadata.json), installed from a file or by opening them in a chat; bundled solar pack by [@r4in80w](https://t.me/r4in80w) - *ported from [NagramX](https://github.com/risin42/NagramX)*
 - notification icon: Telegram (default) or Inugram
-- 🐶 animated splash screen follows the selected app icon and Monet theme (Android 12+)
+- 🐶 animated splash screen follows the selected app icon (20 Todegram icons, Android 12+)
+- ⬇️ Download by Link at the top of Chats: paste a public or private t.me message link and the file downloads directly at full speed, with download history
 - show seconds in timestamps
 - override Telegram's detected device performance class
 - 🐶 disable animated avatars in chats independently of video autoplay from Power Saving → Effects in chats

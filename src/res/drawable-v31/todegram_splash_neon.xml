@@ -1,0 +1,21 @@
+<?xml version="1.0" ?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+ <aapt:attr name="android:drawable">
+  <vector android:width="288dp" android:height="288dp" android:viewportWidth="1024" android:viewportHeight="1024">
+   <group>
+    <clip-path android:pathData="M171,512a341,341 0 1,0 682,0a341,341 0 1,0 -682,0Z"/>
+    <path android:name="p0" android:pathData="M0 0H1024V1024H0Z" android:fillColor="#160B2E" android:fillAlpha="1.00"/>
+    <group android:pivotX="512" android:pivotY="512" android:scaleX="0.91" android:scaleY="0.91">
+     <path android:name="p1" android:pathData="M232 392L766 292L662 450L464 780L430 492L300 516Z M300 516L662 450" android:strokeColor="#C6FF3D" android:strokeWidth="22" android:strokeLineJoin="round" android:strokeAlpha="1.00"/>
+    </group>
+   </group>
+  </vector>
+ </aapt:attr>
+ <target android:name="p1">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="trimPathEnd" android:valueFrom="0" android:valueTo="1" android:startOffset="0" android:duration="850" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+</animated-vector>

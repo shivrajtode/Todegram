@@ -32,7 +32,7 @@ import org.telegram.ui.LaunchActivity
 import java.lang.ref.WeakReference
 
 object UpdateHelper {
-    const val USERNAME = "InugramCI"
+    const val USERNAME = "todegram"
     private const val CHANNEL_ID = 3968318575L
     private const val CHECK_INTERVAL_MS = 4L * 60 * 60 * 1000
     private const val INFLIGHT_TIMEOUT_MS = 60L * 1000
@@ -107,6 +107,10 @@ object UpdateHelper {
     }
 
     fun checkForCustomUpdate(force: Boolean, whenDone: Runnable?) {
+        // Todegram does not offer upstream (Inugram/Telegram) APK updates.
+        clearPending()
+        whenDone?.run()
+        return
         if (!InuConfig.UPDATES_ENABLED.value) {
             whenDone?.run()
             return
@@ -146,6 +150,9 @@ object UpdateHelper {
     }
 
     fun startDownload(account: Int) {
+        // Disabled: no upstream APK download from Todegram.
+        clearPending()
+        return
         val update = SharedConfig.pendingAppUpdate ?: return
         val doc = update.document ?: return
 
@@ -225,6 +232,10 @@ object UpdateHelper {
     }
 
     fun check(callback: ((CheckResult) -> Unit)?) {
+        // Disabled: never offer an upstream APK download in Todegram.
+        clearPending()
+        callback?.invoke(CheckResult.UpToDate)
+        return
         if (BuildConfig.INU_BUILD_TYPE == "debug") {
             callback?.invoke(CheckResult.UpToDate)
             return
@@ -528,6 +539,8 @@ object UpdateHelper {
     }
 
     fun onNewMessage(msg: TLRPC.Message, account: Int) {
+        // Disabled: upstream release messages must not prompt an update in Todegram.
+        return
         if (!InuConfig.UPDATES_ENABLED.value) return
         if (BuildConfig.INU_BUILD_TYPE == "debug") return
         if (msg.peer_id?.channel_id != CHANNEL_ID) return

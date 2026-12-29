@@ -74,7 +74,8 @@ object InuHooks {
             MonetHelper.registerOverlayChangeReceiver(context)
             MonetHelper.registerThemeReloadReceiver(context)
         }
-        UpdateHelper.clearPendingIfInstalled()
+        SplashScreenHelper.ensureValidIcon()
+        UpdateHelper.clearPending()
         ApkInstaller.dismissInstalledNotification()
         CloudSettingsHelper.attachAutoSyncListener()
         ProxyVpnHelper.init(context)

@@ -8,7 +8,9 @@ import androidx.recyclerview.widget.RecyclerView
 import org.telegram.messenger.AccountInstance
 import org.telegram.messenger.ImageReceiver
 import org.telegram.messenger.MessagesController
+import org.telegram.messenger.LocaleController
 import org.telegram.messenger.NotificationCenter
+import org.telegram.messenger.R
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.Adapters.DialogsAdapter
 import org.telegram.ui.Adapters.DialogsSearchAdapter
@@ -43,7 +45,38 @@ object DialogEntriesHelper {
         entries += PluginDialogEntries.getEntries(account, dialogsType, folderId, onlySelect)
         // #endif
         entries.sortWith(compareByDescending<Entry> { it.pinned }.thenByDescending { if (it.pinned) 0 else it.last_message_date })
+        // Todegram: Download by Link sits at the very top of the main Chats list.
+        if (dialogsType == DialogsActivity.DIALOGS_TYPE_DEFAULT && folderId == 0 && !onlySelect) {
+            entries.add(0, DownloadByLinkEntry(account))
+        }
         return entries
+    }
+
+    private class DownloadByLinkEntry(account: Int) : Entry(account, "download_by_link") {
+        init {
+            id = 0
+            pinned = true
+            last_message_date = (System.currentTimeMillis() / 1000).toInt()
+        }
+
+        override fun bind(cell: DialogCell, dialogsType: Int, folderId: Int) {
+            cell.inu_setEntry(this, false)
+            cell.setDialog(DialogCell.CustomDialog().also {
+                it.id = -1
+                it.name = LocaleController.getString(R.string.InuDownloadByLink)
+                it.message = LocaleController.getString(R.string.InuDownloadByLinkHint)
+                it.date = last_message_date
+                it.pinned = true
+            })
+        }
+
+        override fun onClick(fragment: DialogsActivity, adapter: RecyclerView.Adapter<*>, view: View) {
+            desu.inugram.helpers.DownloadByLinkHelper.show(fragment)
+        }
+
+        override fun onLongClick(fragment: DialogsActivity, adapter: RecyclerView.Adapter<*>, view: View) {
+            desu.inugram.helpers.DownloadByLinkHelper.show(fragment)
+        }
     }
 
     @JvmStatic

@@ -154,7 +154,7 @@ export const forkSyncFiles: ForkSyncFile[] = [
     target: 'TMessagesProj/src/main/res/animator',
   },
   {
-    source: 'src/res/values-v31/*_inu_splash.xml',
+    source: 'src/res/values-v31/*.xml',
     target: 'TMessagesProj/src/main/res/values-v31',
   },
   {
@@ -235,6 +235,14 @@ export const forkSyncFiles: ForkSyncFile[] = [
   {
     source: 'src/res/launcher/generated/drawable/*',
     target: 'TMessagesProj/src/main/res/drawable',
+  },
+  {
+    source: 'src/res/drawable-v31/*.xml',
+    target: 'TMessagesProj/src/main/res/drawable-v31',
+  },
+  {
+    source: 'src/res/mipmap-anydpi-v26/*.xml',
+    target: 'TMessagesProj/src/main/res/mipmap-anydpi-v26',
   },
   {
     source: 'src/res/launcher/generated/mipmap-debug/*',

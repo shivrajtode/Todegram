@@ -66,7 +66,7 @@ class AboutActivity : SettingsPageActivity(), NotificationCenter.NotificationCen
             UItem.asButton(
                 BUTTON_CHANNEL_LINK,
                 LocaleController.getString(R.string.InuAboutChannel),
-                "@shivrajtode",
+                "@todegram",
             )
         )
         items.add(UItem.asShadow(null))
@@ -150,7 +150,7 @@ class AboutActivity : SettingsPageActivity(), NotificationCenter.NotificationCen
         val ctx = context ?: return
         when (item.id) {
             BUTTON_GITHUB -> Browser.openUrl(ctx, "https://github.com/shivrajtode/Todegram")
-            BUTTON_CHANNEL_LINK -> Browser.openUrl(ctx, "https://t.me/shivrajtode")
+            BUTTON_CHANNEL_LINK -> Browser.openUrl(ctx, "https://t.me/todegram")
             TOGGLE_UPDATES_ENABLED -> {
                 val new = InuConfig.UPDATES_ENABLED.toggle()
                 (view as? TextCheckCell)?.isChecked = new

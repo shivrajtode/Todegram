@@ -1,0 +1,158 @@
+<?xml version="1.0" ?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+ <aapt:attr name="android:drawable">
+  <vector android:width="288dp" android:height="288dp" android:viewportWidth="1024" android:viewportHeight="1024">
+   <group>
+    <clip-path android:pathData="M171,512a341,341 0 1,0 682,0a341,341 0 1,0 -682,0Z"/>
+    <path android:name="p0" android:pathData="M0 0H1024V1024H0Z" android:fillAlpha="1.00">
+     <aapt:attr name="android:fillColor">
+      <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="1024" android:endY="1024">
+       <item android:offset="0.0" android:color="#090A1F"/>
+       <item android:offset="0.5" android:color="#2A1454"/>
+       <item android:offset="1.0" android:color="#090A1F"/>
+      </gradient>
+     </aapt:attr>
+    </path>
+    <path android:name="p1" android:pathData="M298.0,370.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p2" android:pathData="M794.0,465.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p3" android:pathData="M215.0,152.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p4" android:pathData="M73.0,471.0a7.0,7.0 0 1,0 14.0,0a7.0,7.0 0 1,0 -14.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p5" android:pathData="M353.0,879.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p6" android:pathData="M280.0,592.0a7.0,7.0 0 1,0 14.0,0a7.0,7.0 0 1,0 -14.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p7" android:pathData="M425.0,343.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p8" android:pathData="M902.0,168.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p9" android:pathData="M272.0,86.0a7.0,7.0 0 1,0 14.0,0a7.0,7.0 0 1,0 -14.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p10" android:pathData="M882.0,326.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p11" android:pathData="M254.0,228.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p12" android:pathData="M349.0,702.0a7.0,7.0 0 1,0 14.0,0a7.0,7.0 0 1,0 -14.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p13" android:pathData="M931.0,928.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p14" android:pathData="M141.0,925.0a7.0,7.0 0 1,0 14.0,0a7.0,7.0 0 1,0 -14.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p15" android:pathData="M401.0,747.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p16" android:pathData="M575.0,314.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p17" android:pathData="M309.0,544.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p18" android:pathData="M144.0,897.0a7.0,7.0 0 1,0 14.0,0a7.0,7.0 0 1,0 -14.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p19" android:pathData="M917.0,367.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p20" android:pathData="M351.0,646.0a7.0,7.0 0 1,0 14.0,0a7.0,7.0 0 1,0 -14.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p21" android:pathData="M372.0,928.0a7.0,7.0 0 1,0 14.0,0a7.0,7.0 0 1,0 -14.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p22" android:pathData="M255.0,483.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p23" android:pathData="M669.0,355.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p24" android:pathData="M519.0,225.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p25" android:pathData="M369.0,325.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p26" android:pathData="M139.0,107.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p27" android:pathData="M694.0,347.0a7.0,7.0 0 1,0 14.0,0a7.0,7.0 0 1,0 -14.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p28" android:pathData="M603.0,723.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p29" android:pathData="M774.0,411.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p30" android:pathData="M746.0,260.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p31" android:pathData="M475.0,267.0a7.0,7.0 0 1,0 14.0,0a7.0,7.0 0 1,0 -14.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p32" android:pathData="M703.0,511.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p33" android:pathData="M244.0,424.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p34" android:pathData="M820.0,662.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p35" android:pathData="M706.0,631.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p36" android:pathData="M388.0,163.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p37" android:pathData="M781.0,294.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p38" android:pathData="M836.0,656.0a7.0,7.0 0 1,0 14.0,0a7.0,7.0 0 1,0 -14.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p39" android:pathData="M939.0,303.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p40" android:pathData="M395.0,241.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p41" android:pathData="M527.0,86.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p42" android:pathData="M422.0,774.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p43" android:pathData="M345.0,812.0a7.0,7.0 0 1,0 14.0,0a7.0,7.0 0 1,0 -14.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p44" android:pathData="M390.0,78.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p45" android:pathData="M352.0,389.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p46" android:pathData="M849.0,727.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p47" android:pathData="M935.0,950.0a7.0,7.0 0 1,0 14.0,0a7.0,7.0 0 1,0 -14.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p48" android:pathData="M753.0,897.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p49" android:pathData="M357.0,692.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p50" android:pathData="M511.0,359.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p51" android:pathData="M309.0,450.0a7.0,7.0 0 1,0 14.0,0a7.0,7.0 0 1,0 -14.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p52" android:pathData="M215.0,399.0a7.0,7.0 0 1,0 14.0,0a7.0,7.0 0 1,0 -14.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p53" android:pathData="M66.0,432.0a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p54" android:pathData="M521.0,233.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <path android:name="p55" android:pathData="M858.0,883.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" android:fillColor="#fff" android:fillAlpha="0.70"/>
+    <group android:pivotX="512" android:pivotY="512" android:scaleX="0.91" android:scaleY="0.91">
+     <group android:name="g56">
+      <path android:name="p56" android:pathData="M232 392L766 292L662 450L300 516Z" android:fillColor="#FFFFFF" android:fillAlpha="1.00"/>
+     </group>
+    </group>
+    <group android:pivotX="512" android:pivotY="512" android:scaleX="0.91" android:scaleY="0.91">
+     <group android:name="g57">
+      <path android:name="p57" android:pathData="M430 492L590 463L464 780Z" android:fillColor="#B9A8FF" android:fillAlpha="1.00"/>
+     </group>
+    </group>
+    <group android:pivotX="512" android:pivotY="512" android:scaleX="0.91" android:scaleY="0.91">
+     <group android:name="g58">
+      <path android:name="p58" android:pathData="M590 463L662 450L464 780Z" android:fillColor="#FFFFFF" android:fillAlpha="1.00"/>
+     </group>
+    </group>
+    <group android:pivotX="512" android:pivotY="512" android:scaleX="0.91" android:scaleY="0.91">
+     <group android:name="g59">
+      <path android:name="p59" android:pathData="M766 292L662 450L590 463Z" android:fillColor="#FF7AD9" android:fillAlpha="1.00"/>
+     </group>
+    </group>
+   </group>
+  </vector>
+ </aapt:attr>
+ <target android:name="g56">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="translateX" android:valueFrom="-260" android:valueTo="0" android:startOffset="0" android:duration="450" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="translateY" android:valueFrom="40" android:valueTo="0" android:startOffset="0" android:duration="450" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+ <target android:name="p56">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0" android:startOffset="0" android:duration="1" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1.0" android:startOffset="0" android:duration="200" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+ <target android:name="g57">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="translateX" android:valueFrom="0" android:valueTo="0" android:startOffset="180" android:duration="400" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="translateY" android:valueFrom="170" android:valueTo="0" android:startOffset="180" android:duration="400" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+ <target android:name="p57">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0" android:startOffset="0" android:duration="180" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1.0" android:startOffset="180" android:duration="200" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+ <target android:name="g58">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="translateX" android:valueFrom="60" android:valueTo="0" android:startOffset="250" android:duration="400" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="translateY" android:valueFrom="150" android:valueTo="0" android:startOffset="250" android:duration="400" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+ <target android:name="p58">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0" android:startOffset="0" android:duration="250" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1.0" android:startOffset="250" android:duration="200" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+ <target android:name="g59">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="translateX" android:valueFrom="150" android:valueTo="0" android:startOffset="450" android:duration="350" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="translateY" android:valueFrom="-130" android:valueTo="0" android:startOffset="450" android:duration="350" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+ <target android:name="p59">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0" android:startOffset="0" android:duration="450" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1.0" android:startOffset="450" android:duration="200" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+</animated-vector>

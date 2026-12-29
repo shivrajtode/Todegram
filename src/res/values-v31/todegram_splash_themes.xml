@@ -1,0 +1,82 @@
+<resources>
+  <style name="Splash.Todegram.Default" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_default</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+  <style name="Splash.Todegram.Blue" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_blue</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+  <style name="Splash.Todegram.Gold" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_gold</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+  <style name="Splash.Todegram.Midnight" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_midnight</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+  <style name="Splash.Todegram.Mint" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_mint</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+  <style name="Splash.Todegram.Neon" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_neon</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+  <style name="Splash.Todegram.Paper" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_paper</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+  <style name="Splash.Todegram.Sunset" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_sunset</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+  <style name="Splash.Todegram.Aurora" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_aurora</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+  <style name="Splash.Todegram.Blueprint" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_blueprint</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+  <style name="Splash.Todegram.Galaxy" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_galaxy</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+  <style name="Splash.Todegram.Holo" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_holo</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+  <style name="Splash.Todegram.Longshadow" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_longshadow</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+  <style name="Splash.Todegram.Retro" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_retro</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+  <style name="Splash.Todegram.Sunrise" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_sunrise</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+  <style name="Splash.Todegram.Clover" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_clover</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+  <style name="Splash.Todegram.Cookie" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_cookie</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+  <style name="Splash.Todegram.Flower" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_flower</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+  <style name="Splash.Todegram.Monochrome" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_monochrome</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+  <style name="Splash.Todegram.Sunny" parent="Theme.TMessages.Start">
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_sunny</item>
+    <item name="android:windowSplashScreenAnimationDuration">900</item>
+  </style>
+</resources>

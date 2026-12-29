@@ -1,47 +1,298 @@
 package desu.inugram.helpers
 
-import android.text.InputType
-import android.widget.EditText
-import android.widget.LinearLayout
+import android.content.Context
+import android.net.Uri
+import desu.inugram.ui.settings.DownloadByLinkActivity
+import org.json.JSONArray
+import org.json.JSONObject
 import org.telegram.messenger.AndroidUtilities
+import org.telegram.messenger.ApplicationLoader
+import org.telegram.messenger.FileLoader
+import org.telegram.messenger.ImageLocation
 import org.telegram.messenger.LocaleController
+import org.telegram.messenger.MessageObject
+import org.telegram.messenger.MessagesController
+import org.telegram.messenger.NotificationCenter
 import org.telegram.messenger.R
-import org.telegram.messenger.browser.Browser
-import org.telegram.ui.ActionBar.AlertDialog
+import org.telegram.tgnet.ConnectionsManager
+import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.BaseFragment
-import org.telegram.ui.ActionBar.Theme
+import java.io.File
 
+/**
+ * Download by Link: resolves a t.me message link with the logged-in account
+ * (public username links and private t.me/c/<id>/<msg> links) and downloads
+ * the message file directly through FileLoader at high priority, so the
+ * Ultra Fast Download chunk machinery applies. The channel is never opened.
+ */
 object DownloadByLinkHelper {
+    data class HistoryEntry(
+        val name: String,
+        val link: String,
+        val status: String,
+        val timeMs: Long,
+        val path: String,
+    )
+
+    private const val PREFS = "todegram_download_by_link"
+    private const val KEY_HISTORY = "history"
+    private const val MAX_HISTORY = 50
+
     @JvmStatic
     fun show(fragment: BaseFragment) {
-        val ctx = fragment.context ?: return
-        val container = LinearLayout(ctx).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(AndroidUtilities.dp(24f), AndroidUtilities.dp(8f), AndroidUtilities.dp(24f), 0)
+        fragment.presentFragment(DownloadByLinkActivity())
+    }
+
+    fun history(): List<HistoryEntry> {
+        val raw = prefs().getString(KEY_HISTORY, null) ?: return emptyList()
+        return runCatching {
+            val arr = JSONArray(raw)
+            List(arr.length()) { i ->
+                val o = arr.getJSONObject(i)
+                HistoryEntry(
+                    o.optString("name"), o.optString("link"), o.optString("status"),
+                    o.optLong("time"), o.optString("path"),
+                )
+            }
+        }.getOrDefault(emptyList())
+    }
+
+    private fun prefs() =
+        ApplicationLoader.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    private fun saveHistory(entries: List<HistoryEntry>) {
+        val arr = JSONArray()
+        entries.take(MAX_HISTORY).forEach { e ->
+            arr.put(JSONObject().apply {
+                put("name", e.name); put("link", e.link); put("status", e.status)
+                put("time", e.timeMs); put("path", e.path)
+            })
         }
-        val input = EditText(ctx).apply {
-            setTextColor(Theme.getColor(Theme.key_dialogTextBlack))
-            setHintTextColor(Theme.getColor(Theme.key_dialogTextHint))
-            hint = LocaleController.getString(R.string.InuDownloadByLinkHint)
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
-            isSingleLine = true
-            textSize = 16f
+        prefs().edit().putString(KEY_HISTORY, arr.toString()).apply()
+    }
+
+    private fun upsertHistory(entry: HistoryEntry) {
+        val list = history().toMutableList()
+        val idx = list.indexOfFirst { it.link == entry.link && it.name == entry.name }
+        if (idx >= 0) list[idx] = entry else list.add(0, entry)
+        saveHistory(list)
+    }
+
+    private class Target(val username: String?, val channelId: Long, val messageId: Int)
+
+    private fun parseLink(raw: String): Target? {
+        var link = raw.trim()
+        if (link.isEmpty()) return null
+        if (!link.contains("://")) link = "https://$link"
+        val uri = runCatching { Uri.parse(link) }.getOrNull() ?: return null
+        if (uri.scheme == "tg") {
+            val messageId = uri.getQueryParameter("post")?.toIntOrNull() ?: return null
+            if (messageId <= 0) return null
+            return when (uri.host?.lowercase()) {
+                "resolve" -> Target(uri.getQueryParameter("domain") ?: return null, 0, messageId)
+                "privatepost" -> {
+                    val channelId = uri.getQueryParameter("channel")?.toLongOrNull() ?: return null
+                    if (channelId <= 0) null else Target(null, channelId, messageId)
+                }
+                else -> null
+            }
         }
-        container.addView(input, LinearLayout.LayoutParams(-1, -2))
-        val dialog = AlertDialog.Builder(ctx)
-            .setTitle(LocaleController.getString(R.string.InuDownloadByLink))
-            .setView(container)
-            .setPositiveButton(LocaleController.getString(R.string.OK)) { _, _ ->
-                var link = input.text.toString().trim()
-                if (link.isNotEmpty()) {
-                    if (!link.startsWith("http://") && !link.startsWith("https://") && !link.startsWith("tg://")) {
-                        link = "https://" + link
+        val host = uri.host?.lowercase() ?: return null
+        if (host != "t.me" && host != "telegram.me" && host != "telegram.dog") return null
+        val segments = ArrayList(uri.pathSegments)
+        if (segments.firstOrNull() == "s") segments.removeAt(0)
+        if (segments.firstOrNull() == "c") {
+            if (segments.size < 3) return null
+            // t.me/c/<channel>/<msg> and forum form t.me/c/<channel>/<topic>/<msg>
+            val channelId = segments[1].toLongOrNull() ?: return null
+            val messageId = segments.last().toIntOrNull() ?: return null
+            if (channelId <= 0 || messageId <= 0) return null
+            return Target(null, channelId, messageId)
+        }
+        if (segments.size < 2) return null
+        val messageId = segments.last().toIntOrNull() ?: return null
+        if (messageId <= 0) return null
+        return Target(segments[0], 0, messageId)
+    }
+
+    /**
+     * [onStatus] receives human-readable progress on the UI thread.
+     * [onChanged] fires when download history changed, so the screen can refresh.
+     */
+    fun download(
+        fragment: BaseFragment,
+        rawLink: String,
+        onStatus: (String) -> Unit,
+        onChanged: () -> Unit,
+    ) {
+        val target = parseLink(rawLink)
+        if (target == null) {
+            onStatus(LocaleController.getString(R.string.InuDownloadInvalidLink))
+            return
+        }
+        val account = fragment.currentAccount
+        val controller = MessagesController.getInstance(account)
+        onStatus(LocaleController.getString(R.string.InuDownloadResolving))
+
+        fun fetch(dialogId: Long) {
+            InuUtils.fetchMessage(account, dialogId, target.messageId) { message ->
+                if (message == null || message is TLRPC.TL_messageEmpty) {
+                    onStatus(LocaleController.getString(R.string.InuDownloadNotFound))
+                    return@fetchMessage
+                }
+                startFileDownload(fragment, rawLink.trim(), message, onStatus, onChanged)
+            }
+        }
+
+        if (target.username != null) {
+            val peer = controller.getUserOrChat(target.username)
+            val dialogId = when (peer) {
+                is TLRPC.User -> peer.id
+                is TLRPC.Chat -> -peer.id
+                else -> 0L
+            }
+            if (dialogId != 0L) {
+                fetch(dialogId)
+                return
+            }
+            controller.userNameResolver.resolve(target.username) { resolved ->
+                AndroidUtilities.runOnUIThread {
+                    if (resolved == null || resolved == 0L || resolved == Long.MAX_VALUE) {
+                        onStatus(LocaleController.getString(R.string.InuDownloadNotFound))
+                    } else {
+                        fetch(resolved)
                     }
-                    Browser.openUrl(ctx, link)
                 }
             }
-            .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
-            .create()
-        fragment.showDialog(dialog)
+            return
+        }
+
+        // Private channel/group: resolve with the logged-in account. If the chat
+        // is not cached yet, ask the server for it by id (works for joined chats).
+        if (controller.getChat(target.channelId) != null) {
+            fetch(-target.channelId)
+            return
+        }
+        val req = TLRPC.TL_channels_getChannels()
+        req.id.add(TLRPC.TL_inputChannel().apply { channel_id = target.channelId })
+        ConnectionsManager.getInstance(account).sendRequest(req) { response, _ ->
+            AndroidUtilities.runOnUIThread {
+                val chats = (response as? TLRPC.TL_messages_chats)?.chats
+                if (chats.isNullOrEmpty()) {
+                    onStatus(LocaleController.getString(R.string.InuDownloadNotFound))
+                    return@runOnUIThread
+                }
+                controller.putChats(chats, false)
+                fetch(-target.channelId)
+            }
+        }
+    }
+
+    private fun startFileDownload(
+        fragment: BaseFragment,
+        link: String,
+        message: TLRPC.Message,
+        onStatus: (String) -> Unit,
+        onChanged: () -> Unit,
+    ) {
+        val account = fragment.currentAccount
+        val loader = FileLoader.getInstance(account)
+        val document: TLRPC.Document?
+        val location: ImageLocation?
+        val fileName: String
+        val displayName: String
+        when (val media = message.media) {
+            is TLRPC.TL_messageMediaDocument -> {
+                val doc = media.document
+                if (doc == null || doc is TLRPC.TL_documentEmpty) {
+                    onStatus(LocaleController.getString(R.string.InuDownloadNoFile))
+                    return
+                }
+                document = doc
+                location = null
+                fileName = FileLoader.getAttachFileName(doc)
+                displayName = FileLoader.getDocumentFileName(doc)?.takeIf { it.isNotEmpty() } ?: fileName
+            }
+            is TLRPC.TL_messageMediaPhoto -> {
+                val photo = media.photo
+                val size = photo?.let { FileLoader.getClosestPhotoSizeWithSize(it.sizes, Int.MAX_VALUE) }
+                val loc = if (photo != null && size != null) ImageLocation.getForObject(size, photo) else null
+                if (size == null || loc == null) {
+                    onStatus(LocaleController.getString(R.string.InuDownloadNoFile))
+                    return
+                }
+                document = null
+                location = loc
+                fileName = FileLoader.getAttachFileName(size, "jpg")
+                displayName = fileName
+            }
+            else -> {
+                onStatus(LocaleController.getString(R.string.InuDownloadNoFile))
+                return
+            }
+        }
+
+        val existing = loader.getPathToMessage(message)?.takeIf { it.exists() && it.length() > 0 }
+        if (existing != null) {
+            upsertHistory(HistoryEntry(displayName, link, "Downloaded", System.currentTimeMillis(), existing.absolutePath))
+            onStatus(LocaleController.formatString(R.string.InuDownloadDone, displayName))
+            onChanged()
+            return
+        }
+
+        upsertHistory(HistoryEntry(displayName, link, "Downloading", System.currentTimeMillis(), ""))
+        onChanged()
+        onStatus(LocaleController.formatString(R.string.InuDownloadStarted, displayName))
+
+        val center = NotificationCenter.getInstance(account)
+        val observer = object : NotificationCenter.NotificationCenterDelegate {
+            override fun didReceivedNotification(id: Int, acc: Int, vararg args: Any?) {
+                if (args.getOrNull(0) as? String != fileName) return
+                when (id) {
+                    NotificationCenter.fileLoadProgressChanged -> {
+                        val loaded = args.getOrNull(1) as? Long ?: return
+                        val total = args.getOrNull(2) as? Long ?: return
+                        if (total > 0) {
+                            onStatus("$displayName — ${(loaded * 100 / total)}%")
+                        }
+                    }
+                    NotificationCenter.fileLoaded -> {
+                        center.removeObserver(this, NotificationCenter.fileLoadProgressChanged)
+                        center.removeObserver(this, NotificationCenter.fileLoaded)
+                        center.removeObserver(this, NotificationCenter.fileLoadFailed)
+                        val file = (args.getOrNull(1) as? File)
+                            ?: loader.getPathToMessage(message)
+                        upsertHistory(
+                            HistoryEntry(
+                                displayName, link, "Downloaded",
+                                System.currentTimeMillis(), file?.absolutePath.orEmpty(),
+                            )
+                        )
+                        onStatus(LocaleController.formatString(R.string.InuDownloadDone, displayName))
+                        onChanged()
+                    }
+                    NotificationCenter.fileLoadFailed -> {
+                        center.removeObserver(this, NotificationCenter.fileLoadProgressChanged)
+                        center.removeObserver(this, NotificationCenter.fileLoaded)
+                        center.removeObserver(this, NotificationCenter.fileLoadFailed)
+                        upsertHistory(
+                            HistoryEntry(displayName, link, "Failed", System.currentTimeMillis(), "")
+                        )
+                        onStatus(LocaleController.formatString(R.string.InuDownloadFailed, displayName))
+                        onChanged()
+                    }
+                }
+            }
+        }
+        center.addObserver(observer, NotificationCenter.fileLoadProgressChanged)
+        center.addObserver(observer, NotificationCenter.fileLoaded)
+        center.addObserver(observer, NotificationCenter.fileLoadFailed)
+
+        val parent = MessageObject(account, message, false, false)
+        if (document != null) {
+            loader.loadFile(document, parent, FileLoader.PRIORITY_HIGH, 1)
+        } else if (location != null) {
+            loader.loadFile(location, parent, "jpg", FileLoader.PRIORITY_HIGH, 1)
+        }
     }
 }

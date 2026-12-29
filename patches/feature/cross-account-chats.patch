@@ -119,7 +119,7 @@ index 0000000..0000000 100644
                          if (itemInternals.get(i).isForumCell && !collapsedView) {
                              dialogsHeight += AndroidUtilities.dp(SharedConfig.useThreeLinesLayout ? 86 : 91);
                          } else {
-@@ -1879,10 +1914,52 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
+@@ -1879,10 +1914,59 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
                  }
              }
          }
@@ -131,6 +131,12 @@ index 0000000..0000000 100644
 +            return;
 +        }
 +        java.util.List<desu.inugram.helpers.dialogs.DialogEntriesHelper.Entry> linked = desu.inugram.helpers.dialogs.DialogEntriesHelper.getEntries(currentAccount, dialogsType, folderId, isOnlySelect);
++        if (!linked.isEmpty() && "download_by_link".equals(linked.get(0).key)) {
++            desu.inugram.helpers.dialogs.DialogEntriesHelper.Entry download = linked.remove(0);
++            int at = 0;
++            while (at < itemInternals.size() && itemInternals.get(at).viewType != VIEW_TYPE_DIALOG) at++;
++            itemInternals.add(at, new ItemInternal(download));
++        }
 +        int next = 0;
 +        for (int i = 0; i < itemInternals.size() && next < linked.size(); i++) {
 +            ItemInternal item = itemInternals.get(i);

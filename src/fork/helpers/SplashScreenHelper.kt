@@ -1,87 +1,70 @@
 package desu.inugram.helpers
 
 import android.app.Activity
-import android.content.res.Resources
+import android.content.ComponentName
+import android.content.pm.PackageManager
 import android.os.Build
-import desu.inugram.helpers.theme.MonetHelper
-import desu.inugram.helpers.theme.MonetHelper.ThemeMode
+import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.R
 import org.telegram.ui.LauncherIconController
 import org.telegram.ui.LauncherIconController.LauncherIcon
 
 object SplashScreenHelper {
+    /**
+     * If the previously selected icon was removed in this build (Stock/Vintage/Aqua/
+     * Premium/Turbo/Nox), no known launcher alias is enabled; fall back to Default.
+     */
+    @JvmStatic
+    fun ensureValidIcon() {
+        // removed aliases stay in the manifest so an old selection still launches;
+        // turn them off here so only the current icon remains in the launcher
+        val ctx = ApplicationLoader.applicationContext
+        for (removed in arrayOf("StockIcon", "VintageIcon", "AquaIcon", "PremiumIcon", "TurboIcon", "NoxIcon")) {
+            runCatching {
+                ctx.packageManager.setComponentEnabledSetting(
+                    ComponentName(ctx.packageName, "org.telegram.messenger.$removed"),
+                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                    PackageManager.DONT_KILL_APP,
+                )
+            }
+        }
+        val current = LauncherIcon.entries.firstOrNull { LauncherIconController.isEnabled(it) }
+        if (current == null) {
+            LauncherIconController.setIcon(LauncherIcon.DEFAULT)
+        }
+    }
+
     @JvmStatic
     fun sync(activity: Activity?) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || activity == null) return
+        if (activity == null) return
+        ensureValidIcon()
+        // SplashScreen.setSplashScreenTheme is API 33+; on API 31/32 the launch
+        // theme already carries the Default animated splash.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
         val icon = LauncherIcon.entries.firstOrNull { LauncherIconController.isEnabled(it) }
-        // Each icon has the default background, followed by the five Monet modes.
-        val themes = when (icon) {
-            LauncherIcon.STOCK, LauncherIcon.DISGUISE -> intArrayOf(
-                R.style.InuSplashStock,
-                R.style.InuSplashStockMonetLight,
-                R.style.InuSplashStockMonetDark,
-                R.style.InuSplashStockMonetAmoled,
-                R.style.InuSplashStockMonetAuto,
-                R.style.InuSplashStockMonetAutoAmoled,
-            )
-            LauncherIcon.VINTAGE -> intArrayOf(
-                R.style.InuSplashVintage,
-                R.style.InuSplashVintageMonetLight,
-                R.style.InuSplashVintageMonetDark,
-                R.style.InuSplashVintageMonetAmoled,
-                R.style.InuSplashVintageMonetAuto,
-                R.style.InuSplashVintageMonetAutoAmoled,
-            )
-            LauncherIcon.AQUA -> intArrayOf(
-                R.style.InuSplashAqua,
-                R.style.InuSplashAquaMonetLight,
-                R.style.InuSplashAquaMonetDark,
-                R.style.InuSplashAquaMonetAmoled,
-                R.style.InuSplashAquaMonetAuto,
-                R.style.InuSplashAquaMonetAutoAmoled,
-            )
-            LauncherIcon.PREMIUM -> intArrayOf(
-                R.style.InuSplashPremium,
-                R.style.InuSplashPremiumMonetLight,
-                R.style.InuSplashPremiumMonetDark,
-                R.style.InuSplashPremiumMonetAmoled,
-                R.style.InuSplashPremiumMonetAuto,
-                R.style.InuSplashPremiumMonetAutoAmoled,
-            )
-            LauncherIcon.TURBO -> intArrayOf(
-                R.style.InuSplashTurbo,
-                R.style.InuSplashTurboMonetLight,
-                R.style.InuSplashTurboMonetDark,
-                R.style.InuSplashTurboMonetAmoled,
-                R.style.InuSplashTurboMonetAuto,
-                R.style.InuSplashTurboMonetAutoAmoled,
-            )
-            LauncherIcon.NOX -> intArrayOf(
-                R.style.InuSplashNox,
-                R.style.InuSplashNoxMonetLight,
-                R.style.InuSplashNoxMonetDark,
-                R.style.InuSplashNoxMonetAmoled,
-                R.style.InuSplashNoxMonetAuto,
-                R.style.InuSplashNoxMonetAutoAmoled,
-            )
-            else -> intArrayOf(
-                Resources.ID_NULL,
-                R.style.InuSplashMonetLight,
-                R.style.InuSplashMonetDark,
-                R.style.InuSplashMonetAmoled,
-                R.style.InuSplashMonetAuto,
-                R.style.InuSplashMonetAutoAmoled,
-            )
-        }
-        val themeIndex = when (MonetHelper.getThemeMode()) {
-            ThemeMode.DISABLED -> 0
-            ThemeMode.LIGHT -> 1
-            ThemeMode.DARK -> 2
-            ThemeMode.AMOLED -> 3
-            ThemeMode.AUTO -> 4
-            ThemeMode.AUTO_AMOLED -> 5
+        val theme = when (icon) {
+            LauncherIcon.BLUE -> R.style.Splash_Todegram_Blue
+            LauncherIcon.MIDNIGHT -> R.style.Splash_Todegram_Midnight
+            LauncherIcon.SUNSET -> R.style.Splash_Todegram_Sunset
+            LauncherIcon.MINT -> R.style.Splash_Todegram_Mint
+            LauncherIcon.PAPER -> R.style.Splash_Todegram_Paper
+            LauncherIcon.GOLD -> R.style.Splash_Todegram_Gold
+            LauncherIcon.NEON -> R.style.Splash_Todegram_Neon
+            LauncherIcon.AURORA -> R.style.Splash_Todegram_Aurora
+            LauncherIcon.SUNRISE -> R.style.Splash_Todegram_Sunrise
+            LauncherIcon.GALAXY -> R.style.Splash_Todegram_Galaxy
+            LauncherIcon.LONGSHADOW -> R.style.Splash_Todegram_Longshadow
+            LauncherIcon.RETRO -> R.style.Splash_Todegram_Retro
+            LauncherIcon.BLUEPRINT -> R.style.Splash_Todegram_Blueprint
+            LauncherIcon.HOLO -> R.style.Splash_Todegram_Holo
+            LauncherIcon.COOKIE -> R.style.Splash_Todegram_Cookie
+            LauncherIcon.CLOVER -> R.style.Splash_Todegram_Clover
+            LauncherIcon.SUNNY -> R.style.Splash_Todegram_Sunny
+            LauncherIcon.FLOWER -> R.style.Splash_Todegram_Flower
+            LauncherIcon.MONOCHROME -> R.style.Splash_Todegram_Monochrome
+            else -> R.style.Splash_Todegram_Default
         }
         // Android persists the theme by name and uses it before the app starts next time.
-        activity.splashScreen.setSplashScreenTheme(themes[themeIndex])
+        activity.splashScreen.setSplashScreenTheme(theme)
     }
 }

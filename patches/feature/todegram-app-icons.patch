@@ -1,0 +1,370 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: shivrajtode <shivrajtode@gmail.com>
+Date: Tue, 29 Dec 2026 12:00:00 +0530
+Subject: Todegram app icons and animated splash
+
+---
+ TMessagesProj/src/main/AndroidManifest.xml    | 323 +++++++++
+ .../telegram/ui/LauncherIconController.java   | 27 ++++++++++---
+ TMessagesProj/src/main/res/values-night/styles.xml | 4 ++--
+ TMessagesProj/src/main/res/values-v31/styles.xml   | 4 ++--
+ 4 files changed
+
+diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/AndroidManifest.xml
++++ b/TMessagesProj/src/main/AndroidManifest.xml
+@@ -160,6 +160,292 @@
+             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+         </activity-alias>
+ 
++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.BlueIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_todegram_blue"
++            android:roundIcon="@mipmap/ic_launcher_todegram_blue_round"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++        </activity-alias>
+++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.MidnightIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_todegram_midnight"
++            android:roundIcon="@mipmap/ic_launcher_todegram_midnight_round"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++        </activity-alias>
+++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.SunsetIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_todegram_sunset"
++            android:roundIcon="@mipmap/ic_launcher_todegram_sunset_round"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++        </activity-alias>
+++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.MintIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_todegram_mint"
++            android:roundIcon="@mipmap/ic_launcher_todegram_mint_round"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++        </activity-alias>
+++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.PaperIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_todegram_paper"
++            android:roundIcon="@mipmap/ic_launcher_todegram_paper_round"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++        </activity-alias>
+++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.GoldIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_todegram_gold"
++            android:roundIcon="@mipmap/ic_launcher_todegram_gold_round"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++        </activity-alias>
+++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.NeonIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_todegram_neon"
++            android:roundIcon="@mipmap/ic_launcher_todegram_neon_round"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++        </activity-alias>
+++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.AuroraIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_todegram_aurora"
++            android:roundIcon="@mipmap/ic_launcher_todegram_aurora_round"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++        </activity-alias>
+++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.SunriseIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_todegram_sunrise"
++            android:roundIcon="@mipmap/ic_launcher_todegram_sunrise_round"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++        </activity-alias>
+++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.GalaxyIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_todegram_galaxy"
++            android:roundIcon="@mipmap/ic_launcher_todegram_galaxy_round"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++        </activity-alias>
+++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.LongshadowIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_todegram_longshadow"
++            android:roundIcon="@mipmap/ic_launcher_todegram_longshadow_round"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++        </activity-alias>
+++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.RetroIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_todegram_retro"
++            android:roundIcon="@mipmap/ic_launcher_todegram_retro_round"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++        </activity-alias>
+++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.BlueprintIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_todegram_blueprint"
++            android:roundIcon="@mipmap/ic_launcher_todegram_blueprint_round"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++        </activity-alias>
+++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.HoloIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_todegram_holo"
++            android:roundIcon="@mipmap/ic_launcher_todegram_holo_round"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++        </activity-alias>
+++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.CookieIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_todegram_cookie"
++            android:roundIcon="@mipmap/ic_launcher_todegram_cookie_round"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++        </activity-alias>
+++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.CloverIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_todegram_clover"
++            android:roundIcon="@mipmap/ic_launcher_todegram_clover_round"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++        </activity-alias>
+++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.SunnyIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_todegram_sunny"
++            android:roundIcon="@mipmap/ic_launcher_todegram_sunny_round"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++        </activity-alias>
+++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.FlowerIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_todegram_flower"
++            android:roundIcon="@mipmap/ic_launcher_todegram_flower_round"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++        </activity-alias>
+++        <activity-alias
++            android:enabled="false"
++            android:name="org.telegram.messenger.MonochromeIcon"
++            android:targetActivity="org.telegram.ui.LaunchActivity"
++            android:icon="@mipmap/ic_launcher_todegram_monochrome"
++            android:roundIcon="@mipmap/ic_launcher_todegram_monochrome_round"
++            android:exported="true">
++
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
++            </intent-filter>
++            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
++        </activity-alias>
++
+         <activity-alias
+             android:enabled="false"
+             android:name="org.telegram.messenger.VintageIcon"
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LauncherIconController.java b/TMessagesProj/src/main/java/org/telegram/ui/LauncherIconController.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LauncherIconController.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LauncherIconController.java
+@@ -34,9 +34,22 @@ public class LauncherIconController {
+     public enum LauncherIcon {
+         DEFAULT("DefaultIcon", R.drawable.icon_background_inu, R.drawable.icon_foreground_inu, R.string.AppIconDefault),
+-        STOCK("StockIcon", R.drawable.icon_background_sa, R.mipmap.icon_foreground_sa, R.string.InuAppIconStock),
+-        VINTAGE("VintageIcon", R.drawable.icon_6_background_sa, R.mipmap.icon_6_foreground_sa, R.string.AppIconVintage),
+-        AQUA("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground_sa, R.string.AppIconAqua),
+-        PREMIUM("PremiumIcon", R.drawable.icon_3_background_sa, R.mipmap.icon_3_foreground_sa, R.string.AppIconPremium, true),
+-        TURBO("TurboIcon", R.drawable.icon_5_background_sa, R.mipmap.icon_5_foreground_sa, R.string.AppIconTurbo, true),
+-        NOX("NoxIcon", R.mipmap.icon_2_background_sa, R.mipmap.icon_foreground_sa, R.string.AppIconNox, true),
+++        BLUE("BlueIcon", R.drawable.icon_background_todegram_blue, R.drawable.icon_foreground_todegram_blue, R.string.InuAppIconBlue),
++        MIDNIGHT("MidnightIcon", R.drawable.icon_background_todegram_midnight, R.drawable.icon_foreground_todegram_midnight, R.string.InuAppIconMidnight),
++        SUNSET("SunsetIcon", R.drawable.icon_background_todegram_sunset, R.drawable.icon_foreground_todegram_sunset, R.string.InuAppIconSunset),
++        MINT("MintIcon", R.drawable.icon_background_todegram_mint, R.drawable.icon_foreground_todegram_mint, R.string.InuAppIconMint),
++        PAPER("PaperIcon", R.drawable.icon_background_todegram_paper, R.drawable.icon_foreground_todegram_paper, R.string.InuAppIconPaper),
++        GOLD("GoldIcon", R.drawable.icon_background_todegram_gold, R.drawable.icon_foreground_todegram_gold, R.string.InuAppIconGold),
++        NEON("NeonIcon", R.drawable.icon_background_todegram_neon, R.drawable.icon_foreground_todegram_neon, R.string.InuAppIconNeon),
++        AURORA("AuroraIcon", R.drawable.icon_background_todegram_aurora, R.drawable.icon_foreground_todegram_aurora, R.string.InuAppIconAurora),
++        SUNRISE("SunriseIcon", R.drawable.icon_background_todegram_sunrise, R.drawable.icon_foreground_todegram_sunrise, R.string.InuAppIconSunrise),
++        GALAXY("GalaxyIcon", R.drawable.icon_background_todegram_galaxy, R.drawable.icon_foreground_todegram_galaxy, R.string.InuAppIconGalaxy),
++        LONGSHADOW("LongshadowIcon", R.drawable.icon_background_todegram_longshadow, R.drawable.icon_foreground_todegram_longshadow, R.string.InuAppIconLongshadow),
++        RETRO("RetroIcon", R.drawable.icon_background_todegram_retro, R.drawable.icon_foreground_todegram_retro, R.string.InuAppIconRetro),
++        BLUEPRINT("BlueprintIcon", R.drawable.icon_background_todegram_blueprint, R.drawable.icon_foreground_todegram_blueprint, R.string.InuAppIconBlueprint),
++        HOLO("HoloIcon", R.drawable.icon_background_todegram_holo, R.drawable.icon_foreground_todegram_holo, R.string.InuAppIconHolo),
++        COOKIE("CookieIcon", R.drawable.icon_background_todegram_cookie, R.drawable.icon_foreground_todegram_cookie, R.string.InuAppIconCookie),
++        CLOVER("CloverIcon", R.drawable.icon_background_todegram_clover, R.drawable.icon_foreground_todegram_clover, R.string.InuAppIconClover),
++        SUNNY("SunnyIcon", R.drawable.icon_background_todegram_sunny, R.drawable.icon_foreground_todegram_sunny, R.string.InuAppIconSunny),
++        FLOWER("FlowerIcon", R.drawable.icon_background_todegram_flower, R.drawable.icon_foreground_todegram_flower, R.string.InuAppIconFlower),
++        MONOCHROME("MonochromeIcon", R.drawable.icon_background_todegram_monochrome, R.drawable.icon_foreground_todegram_monochrome, R.string.InuAppIconMonochrome),
+         DISGUISE("DisguiseIcon", R.drawable.icon_background_sa, R.mipmap.icon_foreground_sa, R.string.AppIconDefault);
+diff --git a/TMessagesProj/src/main/res/values-night/styles.xml b/TMessagesProj/src/main/res/values-night/styles.xml
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/res/values-night/styles.xml
++++ b/TMessagesProj/src/main/res/values-night/styles.xml
+@@ -22,7 +22,7 @@
+         <item name="android:colorPrimary">#232d3a</item>
+         <item name="android:navigationBarColor">#000000</item>
+         <item name="android:forceDarkAllowed">false</item>
+-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/inu_splash_320</item>
+-        <item name="android:windowSplashScreenAnimationDuration">@integer/splash_screen_duration</item>
++        <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_default</item>
++        <item name="android:windowSplashScreenAnimationDuration">900</item>
+         <item name="android:windowSplashScreenBackground">#1f2732</item>
+     </style>
+diff --git a/TMessagesProj/src/main/res/values-v31/styles.xml b/TMessagesProj/src/main/res/values-v31/styles.xml
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/res/values-v31/styles.xml
++++ b/TMessagesProj/src/main/res/values-v31/styles.xml
+@@ -28,7 +28,7 @@
+         <item name="android:navigationBarColor">#000000</item>
+         <item name="android:textViewStyle">@style/MyTextViewStyle</item>
+         <item name="android:forceDarkAllowed">false</item>
+         <item name="android:isLightTheme">false</item>
+-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/inu_splash_320</item>
+-        <item name="android:windowSplashScreenAnimationDuration">@integer/splash_screen_duration</item>
++        <item name="android:windowSplashScreenAnimatedIcon">@drawable/todegram_splash_default</item>
++        <item name="android:windowSplashScreenAnimationDuration">900</item>
+         <item name="android:windowSplashScreenBackground">?android:windowBackground</item>

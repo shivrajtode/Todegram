@@ -1,0 +1,174 @@
+<?xml version="1.0" ?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+ <aapt:attr name="android:drawable">
+  <vector android:width="288dp" android:height="288dp" android:viewportWidth="1024" android:viewportHeight="1024">
+   <group>
+    <clip-path android:pathData="M171,512a341,341 0 1,0 682,0a341,341 0 1,0 -682,0Z"/>
+    <path android:name="p0" android:pathData="M0 0H1024V1024H0Z" android:fillColor="#EADDFF" android:fillAlpha="1.00"/>
+    <group android:pivotX="512" android:pivotY="512" android:scaleX="0.88" android:scaleY="0.88">
+     <group android:name="g1" android:pivotX="512" android:pivotY="512">
+      <path android:name="p1" android:pathData="M860.0 512.0L859.6 518.1L858.2 524.1L856.1 530.0L853.2 535.9L849.7 541.5L845.7 547.1L841.4 552.4L836.9 557.7L832.4 562.8L828.1 567.7L824.1 572.7L820.5 577.6L817.5 582.5L815.1 587.6L813.4 592.8L812.3 598.1L811.9 603.7L812.0 609.5L812.6 615.5L813.6 621.8L814.9 628.3L816.2 634.9L817.5 641.7L818.6 648.5L819.2 655.3L819.4 661.9L819.0 668.4L817.9 674.6L816.0 680.5L813.4 686.0L810.0 691.0L805.8 695.6L801.0 699.7L795.6 703.3L789.7 706.4L783.5 709.2L777.1 711.7L770.6 714.0L764.1 716.2L757.9 718.3L752.0 720.6L746.4 723.1L741.3 725.8L736.7 729.0L732.6 732.6L729.0 736.7L725.8 741.3L723.1 746.4L720.6 752.0L718.3 757.9L716.2 764.1L714.0 770.6L711.7 777.1L709.2 783.5L706.4 789.7L703.3 795.6L699.7 801.0L695.6 805.8L691.0 810.0L686.0 813.4L680.5 816.0L674.6 817.9L668.4 819.0L661.9 819.4L655.3 819.2L648.5 818.6L641.7 817.5L634.9 816.2L628.3 814.9L621.8 813.6L615.5 812.6L609.5 812.0L603.7 811.9L598.1 812.3L592.8 813.4L587.6 815.1L582.5 817.5L577.6 820.5L572.7 824.1L567.7 828.1L562.8 832.4L557.7 836.9L552.4 841.4L547.1 845.7L541.5 849.7L535.9 853.2L530.0 856.1L524.1 858.2L518.1 859.6L512.0 860.0L505.9 859.6L499.9 858.2L494.0 856.1L488.1 853.2L482.5 849.7L476.9 845.7L471.6 841.4L466.3 836.9L461.2 832.4L456.3 828.1L451.3 824.1L446.4 820.5L441.5 817.5L436.4 815.1L431.2 813.4L425.9 812.3L420.3 811.9L414.5 812.0L408.5 812.6L402.2 813.6L395.7 814.9L389.1 816.2L382.3 817.5L375.5 818.6L368.7 819.2L362.1 819.4L355.6 819.0L349.4 817.9L343.5 816.0L338.0 813.4L333.0 810.0L328.4 805.8L324.3 801.0L320.7 795.6L317.6 789.7L314.8 783.5L312.3 777.1L310.0 770.6L307.8 764.1L305.7 757.9L303.4 752.0L300.9 746.4L298.2 741.3L295.0 736.7L291.4 732.6L287.3 729.0L282.7 725.8L277.6 723.1L272.0 720.6L266.1 718.3L259.9 716.2L253.4 714.0L246.9 711.7L240.5 709.2L234.3 706.4L228.4 703.3L223.0 699.7L218.2 695.6L214.0 691.0L210.6 686.0L208.0 680.5L206.1 674.6L205.0 668.4L204.6 661.9L204.8 655.3L205.4 648.5L206.5 641.7L207.8 634.9L209.1 628.3L210.4 621.8L211.4 615.5L212.0 609.5L212.1 603.7L211.7 598.1L210.6 592.8L208.9 587.6L206.5 582.5L203.5 577.6L199.9 572.7L195.9 567.7L191.6 562.8L187.1 557.7L182.6 552.4L178.3 547.1L174.3 541.5L170.8 535.9L167.9 530.0L165.8 524.1L164.4 518.1L164.0 512.0L164.4 505.9L165.8 499.9L167.9 494.0L170.8 488.1L174.3 482.5L178.3 476.9L182.6 471.6L187.1 466.3L191.6 461.2L195.9 456.3L199.9 451.3L203.5 446.4L206.5 441.5L208.9 436.4L210.6 431.2L211.7 425.9L212.1 420.3L212.0 414.5L211.4 408.5L210.4 402.2L209.1 395.7L207.8 389.1L206.5 382.3L205.4 375.5L204.8 368.7L204.6 362.1L205.0 355.6L206.1 349.4L208.0 343.5L210.6 338.0L214.0 333.0L218.2 328.4L223.0 324.3L228.4 320.7L234.3 317.6L240.5 314.8L246.9 312.3L253.4 310.0L259.9 307.8L266.1 305.7L272.0 303.4L277.6 300.9L282.7 298.2L287.3 295.0L291.4 291.4L295.0 287.3L298.2 282.7L300.9 277.6L303.4 272.0L305.7 266.1L307.8 259.9L310.0 253.4L312.3 246.9L314.8 240.5L317.6 234.3L320.7 228.4L324.3 223.0L328.4 218.2L333.0 214.0L338.0 210.6L343.5 208.0L349.4 206.1L355.6 205.0L362.1 204.6L368.7 204.8L375.5 205.4L382.3 206.5L389.1 207.8L395.7 209.1L402.2 210.4L408.5 211.4L414.5 212.0L420.3 212.1L425.9 211.7L431.2 210.6L436.4 208.9L441.5 206.5L446.4 203.5L451.3 199.9L456.3 195.9L461.2 191.6L466.3 187.1L471.6 182.6L476.9 178.3L482.5 174.3L488.1 170.8L494.0 167.9L499.9 165.8L505.9 164.4L512.0 164.0L518.1 164.4L524.1 165.8L530.0 167.9L535.9 170.8L541.5 174.3L547.1 178.3L552.4 182.6L557.7 187.1L562.8 191.6L567.7 195.9L572.7 199.9L577.6 203.5L582.5 206.5L587.6 208.9L592.8 210.6L598.1 211.7L603.7 212.1L609.5 212.0L615.5 211.4L621.8 210.4L628.3 209.1L634.9 207.8L641.7 206.5L648.5 205.4L655.3 204.8L661.9 204.6L668.4 205.0L674.6 206.1L680.5 208.0L686.0 210.6L691.0 214.0L695.6 218.2L699.7 223.0L703.3 228.4L706.4 234.3L709.2 240.5L711.7 246.9L714.0 253.4L716.2 259.9L718.3 266.1L720.6 272.0L723.1 277.6L725.8 282.7L729.0 287.3L732.6 291.4L736.7 295.0L741.3 298.2L746.4 300.9L752.0 303.4L757.9 305.7L764.1 307.8L770.6 310.0L777.1 312.3L783.5 314.8L789.7 317.6L795.6 320.7L801.0 324.3L805.8 328.4L810.0 333.0L813.4 338.0L816.0 343.5L817.9 349.4L819.0 355.6L819.4 362.1L819.2 368.7L818.6 375.5L817.5 382.3L816.2 389.1L814.9 395.7L813.6 402.2L812.6 408.5L812.0 414.5L811.9 420.3L812.3 425.9L813.4 431.2L815.1 436.4L817.5 441.5L820.5 446.4L824.1 451.3L828.1 456.3L832.4 461.2L836.9 466.3L841.4 471.6L845.7 476.9L849.7 482.5L853.2 488.1L856.1 494.0L858.2 499.9L859.6 505.9Z" android:fillColor="#6750A4" android:fillAlpha="1.00"/>
+     </group>
+    </group>
+    <group android:pivotX="512" android:pivotY="512" android:scaleX="0.88" android:scaleY="0.88">
+     <group android:translateX="0.0" android:translateY="26.0">
+      <group android:name="g2">
+       <path android:name="p2" android:pathData="M290 390L730 305L625 440L340 495Z" android:fillColor="#000" android:strokeColor="#000" android:strokeWidth="44" android:strokeLineJoin="round" android:fillAlpha="0.18" android:strokeAlpha="0.18"/>
+      </group>
+     </group>
+    </group>
+    <group android:pivotX="512" android:pivotY="512" android:scaleX="0.88" android:scaleY="0.88">
+     <group android:translateX="0.0" android:translateY="26.0">
+      <group android:name="g3">
+       <path android:name="p3" android:pathData="M465 530L560 512L482 715Z" android:fillColor="#000" android:strokeColor="#000" android:strokeWidth="44" android:strokeLineJoin="round" android:fillAlpha="0.18" android:strokeAlpha="0.18"/>
+      </group>
+     </group>
+    </group>
+    <group android:pivotX="512" android:pivotY="512" android:scaleX="0.88" android:scaleY="0.88">
+     <group android:translateX="0.0" android:translateY="26.0">
+      <group android:name="g4">
+       <path android:name="p4" android:pathData="M730 305L625 440L600 445Z" android:fillColor="#000" android:strokeColor="#000" android:strokeWidth="24" android:strokeLineJoin="round" android:fillAlpha="0.18" android:strokeAlpha="0.18"/>
+      </group>
+     </group>
+    </group>
+    <group android:pivotX="512" android:pivotY="512" android:scaleX="0.88" android:scaleY="0.88">
+     <group android:translateX="0.0" android:translateY="0.0">
+      <group android:name="g5">
+       <path android:name="p5" android:pathData="M290 390L730 305L625 440L340 495Z" android:fillColor="#FFFFFF" android:strokeColor="#FFFFFF" android:strokeWidth="44" android:strokeLineJoin="round" android:fillAlpha="1.00" android:strokeAlpha="1.00"/>
+      </group>
+     </group>
+    </group>
+    <group android:pivotX="512" android:pivotY="512" android:scaleX="0.88" android:scaleY="0.88">
+     <group android:translateX="0.0" android:translateY="0.0">
+      <group android:name="g6">
+       <path android:name="p6" android:pathData="M465 530L560 512L482 715Z" android:fillColor="#D0BCFF" android:strokeColor="#D0BCFF" android:strokeWidth="44" android:strokeLineJoin="round" android:fillAlpha="1.00" android:strokeAlpha="1.00"/>
+      </group>
+     </group>
+    </group>
+    <group android:pivotX="512" android:pivotY="512" android:scaleX="0.88" android:scaleY="0.88">
+     <group android:translateX="0.0" android:translateY="0.0">
+      <group android:name="g7">
+       <path android:name="p7" android:pathData="M730 305L625 440L600 445Z" android:fillColor="#FFD8E4" android:strokeColor="#FFD8E4" android:strokeWidth="24" android:strokeLineJoin="round" android:fillAlpha="1.00" android:strokeAlpha="1.00"/>
+      </group>
+     </group>
+    </group>
+   </group>
+  </vector>
+ </aapt:attr>
+ <target android:name="g1">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="scaleX" android:valueFrom="0.3" android:valueTo="1" android:startOffset="0" android:duration="600" android:valueType="floatType" android:interpolator="@android:anim/overshoot_interpolator"/>
+    <objectAnimator android:propertyName="scaleY" android:valueFrom="0.3" android:valueTo="1" android:startOffset="0" android:duration="600" android:valueType="floatType" android:interpolator="@android:anim/overshoot_interpolator"/>
+   </set>
+  </aapt:attr>
+ </target>
+ <target android:name="g2">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="translateX" android:valueFrom="-260" android:valueTo="0" android:startOffset="0" android:duration="450" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="translateY" android:valueFrom="40" android:valueTo="0" android:startOffset="0" android:duration="450" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+ <target android:name="p2">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0" android:startOffset="0" android:duration="1" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.18" android:startOffset="0" android:duration="200" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0" android:startOffset="0" android:duration="1" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.18" android:startOffset="0" android:duration="200" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+ <target android:name="g3">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="translateX" android:valueFrom="0" android:valueTo="0" android:startOffset="180" android:duration="400" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="translateY" android:valueFrom="170" android:valueTo="0" android:startOffset="180" android:duration="400" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+ <target android:name="p3">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0" android:startOffset="0" android:duration="180" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.18" android:startOffset="180" android:duration="200" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0" android:startOffset="0" android:duration="180" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.18" android:startOffset="180" android:duration="200" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+ <target android:name="g4">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="translateX" android:valueFrom="150" android:valueTo="0" android:startOffset="450" android:duration="350" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="translateY" android:valueFrom="-130" android:valueTo="0" android:startOffset="450" android:duration="350" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+ <target android:name="p4">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0" android:startOffset="0" android:duration="450" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.18" android:startOffset="450" android:duration="200" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0" android:startOffset="0" android:duration="450" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0.18" android:startOffset="450" android:duration="200" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+ <target android:name="g5">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="translateX" android:valueFrom="-260" android:valueTo="0" android:startOffset="0" android:duration="450" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="translateY" android:valueFrom="40" android:valueTo="0" android:startOffset="0" android:duration="450" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+ <target android:name="p5">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0" android:startOffset="0" android:duration="1" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1.0" android:startOffset="0" android:duration="200" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0" android:startOffset="0" android:duration="1" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="1.0" android:startOffset="0" android:duration="200" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+ <target android:name="g6">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="translateX" android:valueFrom="0" android:valueTo="0" android:startOffset="180" android:duration="400" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="translateY" android:valueFrom="170" android:valueTo="0" android:startOffset="180" android:duration="400" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+ <target android:name="p6">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0" android:startOffset="0" android:duration="180" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1.0" android:startOffset="180" android:duration="200" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0" android:startOffset="0" android:duration="180" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="1.0" android:startOffset="180" android:duration="200" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+ <target android:name="g7">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="translateX" android:valueFrom="150" android:valueTo="0" android:startOffset="450" android:duration="350" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="translateY" android:valueFrom="-130" android:valueTo="0" android:startOffset="450" android:duration="350" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+ <target android:name="p7">
+  <aapt:attr name="android:animation">
+   <set>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0" android:startOffset="0" android:duration="450" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="1.0" android:startOffset="450" android:duration="200" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="0" android:startOffset="0" android:duration="450" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+    <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="1.0" android:startOffset="450" android:duration="200" android:valueType="floatType" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+   </set>
+  </aapt:attr>
+ </target>
+</animated-vector>
