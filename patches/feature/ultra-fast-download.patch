@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: shivrajtode <shivrajtode@gmail.com>
+Date: Tue, 29 Dec 2026 10:30:00 +0530
+Subject: ultra fast download chunk and parallelism
+
+---
+ .../org/telegram/messenger/FileLoadOperation.java   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java
+@@ -299,7 +299,7 @@ public class FileLoadOperation {
+     }
+ 
+     private void updateParams() {
+-        if ((preloadPrefixSize > 0 || MessagesController.getInstance(currentAccount).config.getfileExperimentalParams.get() || desu.inugram.InuConfig.ULTRA_FAST_DOWNLOAD.getValue()) && !forceSmallChunk) {
+-            downloadChunkSizeBig = 1024 * 512;
+-            maxDownloadRequests = 8;
+-            maxDownloadRequestsBig = 8;
++        if ((preloadPrefixSize > 0 || MessagesController.getInstance(currentAccount).config.getfileExperimentalParams.get() || desu.inugram.InuConfig.ULTRA_FAST_DOWNLOAD.getValue()) && !forceSmallChunk) {
++            downloadChunkSizeBig = desu.inugram.InuConfig.ULTRA_FAST_DOWNLOAD.getValue() ? 1024 * 1024 : 1024 * 512;
++            maxDownloadRequests = desu.inugram.InuConfig.ULTRA_FAST_DOWNLOAD.getValue() ? 16 : 8;
++            maxDownloadRequestsBig = desu.inugram.InuConfig.ULTRA_FAST_DOWNLOAD.getValue() ? 16 : 8;

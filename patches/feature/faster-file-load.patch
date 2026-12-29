@@ -4,9 +4,9 @@ Date: Sat, 16 May 2026 16:08:00 +0400
 Subject: faster upload&download by tweaking chunk size params
 
 ---
- .../src/main/java/org/telegram/messenger/FileLoadOperation.java | 6 +++++-
+ .../src/main/java/org/telegram/messenger/FileLoadOperation.java | 2 +-
  .../main/java/org/telegram/messenger/FileUploadOperation.java   | 2 +-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java
 index 0000000..0000000 100644
@@ -17,13 +17,10 @@ index 0000000..0000000 100644
  
      private void updateParams() {
 -        if ((preloadPrefixSize > 0 || MessagesController.getInstance(currentAccount).config.getfileExperimentalParams.get()) && !forceSmallChunk) {
--            downloadChunkSizeBig = 1024 * 512;
--            maxDownloadRequests = 8;
--            maxDownloadRequestsBig = 8;
 +        if ((preloadPrefixSize > 0 || MessagesController.getInstance(currentAccount).config.getfileExperimentalParams.get() || desu.inugram.InuConfig.ULTRA_FAST_DOWNLOAD.getValue()) && !forceSmallChunk) {
-+            downloadChunkSizeBig = desu.inugram.InuConfig.ULTRA_FAST_DOWNLOAD.getValue() ? 1024 * 1024 : 1024 * 512;
-+            maxDownloadRequests = desu.inugram.InuConfig.ULTRA_FAST_DOWNLOAD.getValue() ? 16 : 8;
-+            maxDownloadRequestsBig = desu.inugram.InuConfig.ULTRA_FAST_DOWNLOAD.getValue() ? 16 : 8;
+             downloadChunkSizeBig = 1024 * 512;
+             maxDownloadRequests = 8;
+             maxDownloadRequestsBig = 8;
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileUploadOperation.java b/TMessagesProj/src/main/java/org/telegram/messenger/FileUploadOperation.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/FileUploadOperation.java

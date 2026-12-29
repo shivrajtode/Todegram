@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+<animated-vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt">
     <aapt:attr name="android:drawable">
         <vector
@@ -7,46 +7,114 @@
             android:width="320dp"
             android:height="320dp"
             android:viewportWidth="320"
-            android:viewportHeight="320"
-            android:alpha="0">
+            android:viewportHeight="320">
             <group
-                android:name="icon"
+                android:name="scaleme"
                 android:pivotX="160"
                 android:pivotY="160"
-                android:scaleX="0.5"
-                android:scaleY="0.5">
-                <clip-path android:pathData="M160,60 A100,100 0,1 1,160,260 A100,100 0,1 1,160,60" />
-                <path android:pathData="M160,60 A100,100 0,1 1,160,260 A100,100 0,1 1,160,60">
-                    <aapt:attr name="android:fillColor">
-                        <gradient android:type="linear" android:startX="10" android:startY="10" android:endX="310" android:endY="310">
-                            <item android:offset="0" android:color="#FC5DDC" />
-                            <item android:offset="1" android:color="#9484FF" />
-                        </gradient>
-                    </aapt:attr>
-                </path>
-                <path android:pathData="M160,60 A100,100 0,1 1,160,260 A100,100 0,1 1,160,60">
-                    <aapt:attr name="android:fillColor">
-                        <gradient android:type="radial" android:centerX="310" android:centerY="10" android:gradientRadius="195">
-                            <item android:offset="0" android:color="#FFF4817F" />
-                            <item android:offset="1" android:color="#00F4817F" />
-                        </gradient>
-                    </aapt:attr>
-                </path>
-                <path android:pathData="M160,60 A100,100 0,1 1,160,260 A100,100 0,1 1,160,60">
-                    <aapt:attr name="android:fillColor">
-                        <gradient android:type="radial" android:centerX="10" android:centerY="310" android:gradientRadius="240">
-                            <item android:offset="0" android:color="#FF5381FE" />
-                            <item android:offset="0.5" android:color="#925381FE" />
-                            <item android:offset="1" android:color="#005381FE" />
-                        </gradient>
-                    </aapt:attr>
-                </path>
-                <group android:translateX="91.6" android:translateY="90.5" android:scaleX="2.6" android:scaleY="2.6">
-                    <path android:fillColor="#FFFFFF" android:pathData="M25.0339 38.8535L16.4947 44.2223C15.6075 44.7802 14.4361 44.5131 13.8782 43.6258C13.6038 43.1893 13.5188 42.6601 13.6426 42.1598L15.0264 36.5704C15.4811 34.7334 16.7041 33.1809 18.3835 32.3088L26.359 28.1671C26.7894 27.9436 26.9572 27.4137 26.7337 26.9833C26.5595 26.6481 26.1903 26.4617 25.8172 26.5208L16.9312 27.9261C14.8088 28.2617 12.6463 27.6475 11.0173 26.2465L7.5978 23.3054C6.8032 22.622 6.71306 21.4239 7.39646 20.6293C7.7225 20.2503 8.18486 20.0153 8.68322 19.9753L18.8056 19.1622C19.5221 19.1046 20.1443 18.6473 20.4134 17.9809L24.2843 8.39097C24.6766 7.41912 25.7823 6.94929 26.7542 7.34157C27.232 7.53443 27.6108 7.91321 27.8037 8.39097L31.6745 17.9809C31.9435 18.6473 32.5659 19.1046 33.2822 19.1622L43.4582 19.9795C44.5029 20.0634 45.2817 20.9784 45.1978 22.023C45.1582 22.5159 44.9279 22.9737 44.5559 23.2992L36.7229 30.1527C36.1947 30.6149 35.9647 31.3308 36.125 32.0141L38.5201 42.2261C38.7594 43.2465 38.1263 44.2677 37.106 44.507C36.6119 44.6228 36.0921 44.536 35.6626 44.2659L27.054 38.8535C26.4366 38.4654 25.6513 38.4654 25.0339 38.8535Z" />
+                android:scaleX="1"
+                android:scaleY="1">
+                <group android:name="bg">
+                    <path
+                        android:name="circle"
+                        android:pathData="M 160 110 C 146.744 110 134.018 115.271 124.645 124.645 C 115.271 134.018 110 146.744 110 160 C 110 173.256 115.271 185.982 124.645 195.355 C 134.018 204.729 146.744 210 160 210 C 173.256 210 185.982 204.729 195.355 195.355 C 204.729 185.982 210 173.256 210 160 C 210 146.744 204.729 134.018 195.355 124.645 C 185.982 115.271 173.256 110 160 110 Z"
+                        android:fillAlpha="0"
+                        android:strokeWidth="1">
+                        <aapt:attr name="android:fillColor">
+                            <gradient
+                                android:type="linear"
+                                android:startX="160"
+                                android:startY="60"
+                                android:endX="160"
+                                android:endY="260">
+                                <item android:offset="0" android:color="#FFC5CAD4" />
+                                <item android:offset="1" android:color="#FF707584" />
+                            </gradient>
+                        </aapt:attr>
+                    </path>
+                </group>
+                <group
+                    android:name="fg"
+                    android:pivotX="160"
+                    android:pivotY="160"
+                    android:scaleX="0.5"
+                    android:scaleY="0.5">
+                    <clip-path
+                        android:name="mask"
+                        android:pathData="M 160 60 C 133.489 60 108.036 70.543 89.289 89.289 C 70.543 108.036 60 133.489 60 160 C 60 186.511 70.543 211.964 89.289 230.711 C 108.036 249.457 133.489 260 160 260 C 186.511 260 211.964 249.457 230.711 230.711 C 249.457 211.964 260 186.511 260 160 C 260 133.489 249.457 108.036 230.711 89.289 C 211.964 70.543 186.511 60 160 60 Z"/>
+                    <group
+                        android:name="glyph_pos"
+                        android:translateX="64"
+                        android:translateY="64"
+                        android:scaleX="0.375"
+                        android:scaleY="0.375">
+                        <path
+                            android:name="glyph"
+                            android:pathData="M70,150 L260,105 L175,170 L150,245 L138,185 Z"
+                            android:fillColor="#ffffff"
+                            android:fillAlpha="0"
+                            android:strokeWidth="1"/>
+                    </group>
                 </group>
             </group>
         </vector>
     </aapt:attr>
-    <target android:name="splash" android:animation="@animator/inu_splash_fade" />
-    <target android:name="icon" android:animation="@animator/inu_splash_scale" />
+    <target android:name="circle">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="pathData"
+                    android:startOffset="200"
+                    android:duration="300"
+                    android:valueFrom="M 160 110 C 146.744 110 134.018 115.271 124.645 124.645 C 115.271 134.018 110 146.744 110 160 C 110 173.256 115.271 185.982 124.645 195.355 C 134.018 204.729 146.744 210 160 210 C 173.256 210 185.982 204.729 195.355 195.355 C 204.729 185.982 210 173.256 210 160 C 210 146.744 204.729 134.018 195.355 124.645 C 185.982 115.271 173.256 110 160 110 Z"
+                    android:valueTo="M 160 60 C 133.489 60 108.036 70.543 89.289 89.289 C 70.543 108.036 60 133.489 60 160 C 60 186.511 70.543 211.964 89.289 230.711 C 108.036 249.457 133.489 260 160 260 C 186.511 260 211.964 249.457 230.711 230.711 C 249.457 211.964 260 186.511 260 160 C 260 133.489 249.457 108.036 230.711 89.289 C 211.964 70.543 186.511 60 160 60 Z"
+                    android:valueType="pathType"
+                    android:interpolator="@android:anim/overshoot_interpolator"/>
+                <objectAnimator
+                    android:propertyName="fillAlpha"
+                    android:startOffset="200"
+                    android:duration="100"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="glyph">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="fillAlpha"
+                    android:startOffset="200"
+                    android:duration="100"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="fg">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="200"
+                    android:duration="300"
+                    android:valueFrom="0.5"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@android:anim/overshoot_interpolator"/>
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="200"
+                    android:duration="300"
+                    android:valueFrom="0.5"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@android:anim/overshoot_interpolator"/>
+            </set>
+        </aapt:attr>
+    </target>
 </animated-vector>
