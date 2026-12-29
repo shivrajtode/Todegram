@@ -540,25 +540,6 @@ object UpdateHelper {
 
     fun onNewMessage(msg: TLRPC.Message, account: Int) {
         // Disabled: upstream release messages must not prompt an update in Todegram.
-        return
-        if (!InuConfig.UPDATES_ENABLED.value) return
-        if (BuildConfig.INU_BUILD_TYPE == "debug") return
-        if (msg.peer_id?.channel_id != CHANNEL_ID) return
-        val rich = msg.rich_message ?: return
-        fun onLoaded(full: TLRPC.Message?) {
-            val variant = currentVariant()
-            val info = full?.let { extractApkInfo(it, variant) } ?: return
-            val current = currentBuild()
-            if (!isNewer(info, current)) return
-            stashChangelogs(full, info, current, variant)
-            applyUpdate(full, info, current, variant)
-            revealPendingUpdate()
-            InuConfig.UPDATE_LAST_CHECK_MS.value = System.currentTimeMillis()
-        }
-        AndroidUtilities.runOnUIThread {
-            if (rich.part) loadRichMessage(account, msg.id, ::onLoaded)
-            else onLoaded(msg)
-        }
     }
 
     private fun applyUpdate(

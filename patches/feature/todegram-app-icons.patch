@@ -33,7 +33,7 @@ index 0000000..0000000 100644
 +            </intent-filter>
 +            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 +        </activity-alias>
-++        <activity-alias
++        <activity-alias
 +            android:enabled="false"
 +            android:name="org.telegram.messenger.MidnightIcon"
 +            android:targetActivity="org.telegram.ui.LaunchActivity"
@@ -48,7 +48,7 @@ index 0000000..0000000 100644
 +            </intent-filter>
 +            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 +        </activity-alias>
-++        <activity-alias
++        <activity-alias
 +            android:enabled="false"
 +            android:name="org.telegram.messenger.SunsetIcon"
 +            android:targetActivity="org.telegram.ui.LaunchActivity"
@@ -63,7 +63,7 @@ index 0000000..0000000 100644
 +            </intent-filter>
 +            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 +        </activity-alias>
-++        <activity-alias
++        <activity-alias
 +            android:enabled="false"
 +            android:name="org.telegram.messenger.MintIcon"
 +            android:targetActivity="org.telegram.ui.LaunchActivity"
@@ -78,7 +78,7 @@ index 0000000..0000000 100644
 +            </intent-filter>
 +            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 +        </activity-alias>
-++        <activity-alias
++        <activity-alias
 +            android:enabled="false"
 +            android:name="org.telegram.messenger.PaperIcon"
 +            android:targetActivity="org.telegram.ui.LaunchActivity"
@@ -93,7 +93,7 @@ index 0000000..0000000 100644
 +            </intent-filter>
 +            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 +        </activity-alias>
-++        <activity-alias
++        <activity-alias
 +            android:enabled="false"
 +            android:name="org.telegram.messenger.GoldIcon"
 +            android:targetActivity="org.telegram.ui.LaunchActivity"
@@ -108,7 +108,7 @@ index 0000000..0000000 100644
 +            </intent-filter>
 +            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 +        </activity-alias>
-++        <activity-alias
++        <activity-alias
 +            android:enabled="false"
 +            android:name="org.telegram.messenger.NeonIcon"
 +            android:targetActivity="org.telegram.ui.LaunchActivity"
@@ -123,7 +123,7 @@ index 0000000..0000000 100644
 +            </intent-filter>
 +            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 +        </activity-alias>
-++        <activity-alias
++        <activity-alias
 +            android:enabled="false"
 +            android:name="org.telegram.messenger.AuroraIcon"
 +            android:targetActivity="org.telegram.ui.LaunchActivity"
@@ -138,7 +138,7 @@ index 0000000..0000000 100644
 +            </intent-filter>
 +            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 +        </activity-alias>
-++        <activity-alias
++        <activity-alias
 +            android:enabled="false"
 +            android:name="org.telegram.messenger.SunriseIcon"
 +            android:targetActivity="org.telegram.ui.LaunchActivity"
@@ -153,7 +153,7 @@ index 0000000..0000000 100644
 +            </intent-filter>
 +            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 +        </activity-alias>
-++        <activity-alias
++        <activity-alias
 +            android:enabled="false"
 +            android:name="org.telegram.messenger.GalaxyIcon"
 +            android:targetActivity="org.telegram.ui.LaunchActivity"
@@ -168,7 +168,7 @@ index 0000000..0000000 100644
 +            </intent-filter>
 +            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 +        </activity-alias>
-++        <activity-alias
++        <activity-alias
 +            android:enabled="false"
 +            android:name="org.telegram.messenger.LongshadowIcon"
 +            android:targetActivity="org.telegram.ui.LaunchActivity"
@@ -183,7 +183,7 @@ index 0000000..0000000 100644
 +            </intent-filter>
 +            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 +        </activity-alias>
-++        <activity-alias
++        <activity-alias
 +            android:enabled="false"
 +            android:name="org.telegram.messenger.RetroIcon"
 +            android:targetActivity="org.telegram.ui.LaunchActivity"
@@ -198,7 +198,7 @@ index 0000000..0000000 100644
 +            </intent-filter>
 +            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 +        </activity-alias>
-++        <activity-alias
++        <activity-alias
 +            android:enabled="false"
 +            android:name="org.telegram.messenger.BlueprintIcon"
 +            android:targetActivity="org.telegram.ui.LaunchActivity"
@@ -213,7 +213,7 @@ index 0000000..0000000 100644
 +            </intent-filter>
 +            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 +        </activity-alias>
-++        <activity-alias
++        <activity-alias
 +            android:enabled="false"
 +            android:name="org.telegram.messenger.HoloIcon"
 +            android:targetActivity="org.telegram.ui.LaunchActivity"
@@ -228,7 +228,7 @@ index 0000000..0000000 100644
 +            </intent-filter>
 +            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 +        </activity-alias>
-++        <activity-alias
++        <activity-alias
 +            android:enabled="false"
 +            android:name="org.telegram.messenger.CookieIcon"
 +            android:targetActivity="org.telegram.ui.LaunchActivity"
@@ -243,7 +243,7 @@ index 0000000..0000000 100644
 +            </intent-filter>
 +            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 +        </activity-alias>
-++        <activity-alias
++        <activity-alias
 +            android:enabled="false"
 +            android:name="org.telegram.messenger.CloverIcon"
 +            android:targetActivity="org.telegram.ui.LaunchActivity"
@@ -258,7 +258,7 @@ index 0000000..0000000 100644
 +            </intent-filter>
 +            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 +        </activity-alias>
-++        <activity-alias
++        <activity-alias
 +            android:enabled="false"
 +            android:name="org.telegram.messenger.SunnyIcon"
 +            android:targetActivity="org.telegram.ui.LaunchActivity"
@@ -273,7 +273,7 @@ index 0000000..0000000 100644
 +            </intent-filter>
 +            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 +        </activity-alias>
-++        <activity-alias
++        <activity-alias
 +            android:enabled="false"
 +            android:name="org.telegram.messenger.FlowerIcon"
 +            android:targetActivity="org.telegram.ui.LaunchActivity"
@@ -288,7 +288,7 @@ index 0000000..0000000 100644
 +            </intent-filter>
 +            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
 +        </activity-alias>
-++        <activity-alias
++        <activity-alias
 +            android:enabled="false"
 +            android:name="org.telegram.messenger.MonochromeIcon"
 +            android:targetActivity="org.telegram.ui.LaunchActivity"
@@ -320,7 +320,7 @@ index 0000000..0000000 100644
 -        PREMIUM("PremiumIcon", R.drawable.icon_3_background_sa, R.mipmap.icon_3_foreground_sa, R.string.AppIconPremium, true),
 -        TURBO("TurboIcon", R.drawable.icon_5_background_sa, R.mipmap.icon_5_foreground_sa, R.string.AppIconTurbo, true),
 -        NOX("NoxIcon", R.mipmap.icon_2_background_sa, R.mipmap.icon_foreground_sa, R.string.AppIconNox, true),
-++        BLUE("BlueIcon", R.drawable.icon_background_todegram_blue, R.drawable.icon_foreground_todegram_blue, R.string.InuAppIconBlue),
++        BLUE("BlueIcon", R.drawable.icon_background_todegram_blue, R.drawable.icon_foreground_todegram_blue, R.string.InuAppIconBlue),
 +        MIDNIGHT("MidnightIcon", R.drawable.icon_background_todegram_midnight, R.drawable.icon_foreground_todegram_midnight, R.string.InuAppIconMidnight),
 +        SUNSET("SunsetIcon", R.drawable.icon_background_todegram_sunset, R.drawable.icon_foreground_todegram_sunset, R.string.InuAppIconSunset),
 +        MINT("MintIcon", R.drawable.icon_background_todegram_mint, R.drawable.icon_foreground_todegram_mint, R.string.InuAppIconMint),
