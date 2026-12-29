@@ -12,20 +12,18 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperatio
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoadOperation.java
-@@ -299,7 +299,11 @@ public class FileLoadOperation {
+@@ -299,7 +299,7 @@ public class FileLoadOperation {
      }
  
      private void updateParams() {
 -        if ((preloadPrefixSize > 0 || MessagesController.getInstance(currentAccount).config.getfileExperimentalParams.get()) && !forceSmallChunk) {
+-            downloadChunkSizeBig = 1024 * 512;
+-            maxDownloadRequests = 8;
+-            maxDownloadRequestsBig = 8;
 +        if ((preloadPrefixSize > 0 || MessagesController.getInstance(currentAccount).config.getfileExperimentalParams.get() || desu.inugram.InuConfig.ULTRA_FAST_DOWNLOAD.getValue()) && !forceSmallChunk) {
-             downloadChunkSizeBig = 1024 * 512;
-             maxDownloadRequests = 8;
-             maxDownloadRequestsBig = 8;
-+            if (desu.inugram.InuConfig.ULTRA_FAST_DOWNLOAD.getValue()) {
-+                downloadChunkSizeBig = 1024 * 1024;
-+                maxDownloadRequests = 16;
-+                maxDownloadRequestsBig = 16;
-+            }
++            downloadChunkSizeBig = desu.inugram.InuConfig.ULTRA_FAST_DOWNLOAD.getValue() ? 1024 * 1024 : 1024 * 512;
++            maxDownloadRequests = desu.inugram.InuConfig.ULTRA_FAST_DOWNLOAD.getValue() ? 16 : 8;
++            maxDownloadRequestsBig = desu.inugram.InuConfig.ULTRA_FAST_DOWNLOAD.getValue() ? 16 : 8;
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileUploadOperation.java b/TMessagesProj/src/main/java/org/telegram/messenger/FileUploadOperation.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/FileUploadOperation.java
