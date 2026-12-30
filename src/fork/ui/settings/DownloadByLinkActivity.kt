@@ -80,12 +80,7 @@ class DownloadByLinkActivity : SettingsPageActivity() {
         if (historyEntries.isEmpty()) {
             items.add(UItem.asShadow(LocaleController.getString(R.string.InuDownloadNoHistory)))
         } else {
-            historyEntries.forEachIndexed { index, entry ->
-                val sub = listOf(entry.source.takeIf { it.isNotEmpty() }
-                    ?.let { LocaleController.formatString(R.string.InuDownloadFrom, it) },
-                    entry.status).filterNotNull().joinToString(" • ")
-                items.add(UItem.asButton(HISTORY_BASE + index, R.drawable.msg_download, entry.name, sub))
-            }
+            historyEntries.forEach { entry -> items.add(UItem.asCustom(historyRowView(entry))) }
             items.add(UItem.asShadow(null))
         }
     }
@@ -142,6 +137,53 @@ class DownloadByLinkActivity : SettingsPageActivity() {
         activeRows[d.fileName] = ActiveRow(bar, info, button)
         updateActiveRow(d)
         return container
+    }
+
+    private fun historyRowView(entry: DownloadByLinkHelper.HistoryEntry): View {
+        val ctx: Context = context ?: return View(parentActivity)
+        val row = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite))
+            setPadding(dp(21f), dp(8f), dp(12f), dp(8f))
+        }
+        val texts = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
+        texts.addView(TextView(ctx).apply {
+            text = entry.name
+            setTextColor(Theme.getColor(Theme.key_dialogTextBlack))
+            textSize = 16f; maxLines = 2; ellipsize = TextUtils.TruncateAt.MIDDLE
+        }, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT))
+        val sub = listOf(entry.source.takeIf { it.isNotEmpty() }
+            ?.let { LocaleController.formatString(R.string.InuDownloadFrom, it) },
+            entry.status).filterNotNull().joinToString(" • ")
+        texts.addView(TextView(ctx).apply {
+            text = sub
+            setTextColor(Theme.getColor(Theme.key_dialogTextGray2))
+            textSize = 13f
+        }, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT))
+        texts.setOnClickListener { openHistory(entry) }
+        row.addView(texts, LayoutHelper.createLinear(0, LayoutHelper.WRAP_CONTENT, 1f))
+        row.addView(Button(ctx).apply {
+            text = LocaleController.getString(R.string.InuDownloadDelete)
+            setOnClickListener {
+                DownloadByLinkHelper.deleteHistory(entry)
+                listView?.adapter?.update(true)
+            }
+        }, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT))
+        return row
+    }
+
+    private fun openHistory(entry: DownloadByLinkHelper.HistoryEntry) {
+        val file = entry.path.takeIf { it.isNotEmpty() }?.let { File(it) }
+        if (file != null && file.exists()) {
+            val activity = parentActivity ?: return
+            if (!AndroidUtilities.openForView(file, entry.name, "application/octet-stream", activity, resourceProvider, false)) {
+                BulletinFactory.of(this).createSimpleBulletin(R.raw.chats_infotip, entry.name).show()
+            }
+        } else if (!entry.link.startsWith("message:")) {
+            input?.setText(entry.link)
+            startDownload(entry.link)
+        }
     }
 
     private fun getOrCreateHeader(): View {

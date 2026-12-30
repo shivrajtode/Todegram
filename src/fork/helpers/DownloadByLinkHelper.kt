@@ -138,6 +138,11 @@ object DownloadByLinkHelper {
         prefs().edit().putString(KEY_HISTORY, arr.toString()).apply()
     }
 
+    fun deleteHistory(entry: HistoryEntry) {
+        saveHistory(history().filterNot { it.link == entry.link && it.name == entry.name && it.timeMs == entry.timeMs })
+        notifyListeners()
+    }
+
     private fun upsertHistory(entry: HistoryEntry) {
         val list = history().toMutableList()
         val idx = list.indexOfFirst { it.link == entry.link && it.name == entry.name }

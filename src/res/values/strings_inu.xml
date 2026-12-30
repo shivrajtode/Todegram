@@ -631,6 +631,7 @@
     <string name="InuDownloadHistory">Downloaded history</string>
     <string name="InuDownloading">Downloading</string>
     <string name="InuFastDownload">Fast Download</string>
+    <string name="InuDownloadDelete">Delete</string>
     <string name="InuDownloadPause">Pause</string>
     <string name="InuDownloadResume">Resume</string>
     <string name="InuDownloadPaused">Paused</string>
