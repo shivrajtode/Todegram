@@ -628,7 +628,12 @@
     <string name="InuAppIconSunny">Sunny</string>
     <string name="InuAppIconFlower">Flower</string>
     <string name="InuAppIconMonochrome">Monochrome</string>
-    <string name="InuDownloadHistory">Download history</string>
+    <string name="InuDownloadHistory">Downloaded history</string>
+    <string name="InuDownloading">Downloading</string>
+    <string name="InuDownloadPause">Pause</string>
+    <string name="InuDownloadResume">Resume</string>
+    <string name="InuDownloadPaused">Paused</string>
+    <string name="InuDownloadFrom">From %1$s</string>
     <string name="InuDownloadNoHistory">No downloads yet. Paste a message link above to start a fast download.</string>
     <string name="InuDownloadStart">Download</string>
     <string name="InuDownloadInvalidLink">Paste a valid t.me message link</string>

@@ -32,7 +32,74 @@ object DownloadByLinkHelper {
         val status: String,
         val timeMs: Long,
         val path: String,
+        val source: String = "",
     )
+
+    class ActiveDownload(
+        val fileName: String,
+        val displayName: String,
+        val link: String,
+        val source: String,
+        val account: Int,
+        val document: TLRPC.Document?,
+        val location: ImageLocation?,
+        val parent: MessageObject,
+    ) {
+        @Volatile var loaded: Long = 0
+        @Volatile var total: Long = 0
+        @Volatile var paused: Boolean = false
+        val percent: Int get() = if (total > 0) (loaded * 100 / total).toInt().coerceIn(0, 100) else 0
+    }
+
+    private val active = LinkedHashMap<String, ActiveDownload>()
+    private val listeners = mutableSetOf<() -> Unit>()
+
+    fun activeDownloads(): List<ActiveDownload> = synchronized(active) { active.values.toList() }
+
+    fun addListener(listener: () -> Unit) { synchronized(listeners) { listeners.add(listener) } }
+    fun removeListener(listener: () -> Unit) { synchronized(listeners) { listeners.remove(listener) } }
+    private fun notifyListeners() {
+        val copy = synchronized(listeners) { listeners.toList() }
+        AndroidUtilities.runOnUIThread { copy.forEach { runCatching { it() } } }
+    }
+
+    fun pause(download: ActiveDownload) {
+        if (download.paused) return
+        download.paused = true
+        val loader = FileLoader.getInstance(download.account)
+        // cancelLoadFile stops transfer; partial file stays, resume continues it
+        download.document?.let { loader.cancelLoadFile(it, false) }
+        download.location?.let { loader.cancelLoadFile(it, false) }
+        upsertHistory(HistoryEntry(download.displayName, download.link, "Paused", System.currentTimeMillis(), "", download.source))
+        notifyListeners()
+    }
+
+    fun resume(download: ActiveDownload) {
+        if (!download.paused) return
+        download.paused = false
+        val loader = FileLoader.getInstance(download.account)
+        upsertHistory(HistoryEntry(download.displayName, download.link, "Downloading", System.currentTimeMillis(), "", download.source))
+        if (download.document != null) {
+            loader.loadFile(download.document, download.parent, FileLoader.PRIORITY_HIGH, 1)
+        } else if (download.location != null) {
+            loader.loadFile(download.location, download.parent, "jpg", FileLoader.PRIORITY_HIGH, 1)
+        }
+        notifyListeners()
+    }
+
+    private fun sourceName(account: Int, message: TLRPC.Message): String {
+        val controller = MessagesController.getInstance(account)
+        val peer = message.peer_id ?: return ""
+        return when {
+            peer.channel_id != 0L -> controller.getChat(peer.channel_id)?.title.orEmpty()
+            peer.chat_id != 0L -> controller.getChat(peer.chat_id)?.title.orEmpty()
+            peer.user_id != 0L -> controller.getUser(peer.user_id)?.let {
+                listOfNotNull(it.first_name, it.last_name).joinToString(" ").trim()
+                    .ifEmpty { it.username.orEmpty() }
+            }.orEmpty()
+            else -> ""
+        }
+    }
 
     private const val PREFS = "todegram_download_by_link"
     private const val KEY_HISTORY = "history"
@@ -51,7 +118,7 @@ object DownloadByLinkHelper {
                 val o = arr.getJSONObject(i)
                 HistoryEntry(
                     o.optString("name"), o.optString("link"), o.optString("status"),
-                    o.optLong("time"), o.optString("path"),
+                    o.optLong("time"), o.optString("path"), o.optString("source"),
                 )
             }
         }.getOrDefault(emptyList())
@@ -65,7 +132,7 @@ object DownloadByLinkHelper {
         entries.take(MAX_HISTORY).forEach { e ->
             arr.put(JSONObject().apply {
                 put("name", e.name); put("link", e.link); put("status", e.status)
-                put("time", e.timeMs); put("path", e.path)
+                put("time", e.timeMs); put("path", e.path); put("source", e.source)
             })
         }
         prefs().edit().putString(KEY_HISTORY, arr.toString()).apply()
@@ -232,18 +299,24 @@ object DownloadByLinkHelper {
             }
         }
 
+        val source = sourceName(account, message)
         val existing = loader.getPathToMessage(message)?.takeIf { it.exists() && it.length() > 0 }
         if (existing != null) {
-            upsertHistory(HistoryEntry(displayName, link, "Downloaded", System.currentTimeMillis(), existing.absolutePath))
+            upsertHistory(HistoryEntry(displayName, link, "Downloaded", System.currentTimeMillis(), existing.absolutePath, source))
             onStatus(LocaleController.formatString(R.string.InuDownloadDone, displayName))
             onChanged()
             return
         }
 
-        upsertHistory(HistoryEntry(displayName, link, "Downloading", System.currentTimeMillis(), ""))
+        upsertHistory(HistoryEntry(displayName, link, "Downloading", System.currentTimeMillis(), "", source))
         onChanged()
         onStatus(LocaleController.formatString(R.string.InuDownloadStarted, displayName))
 
+        val parentObj = MessageObject(account, message, false, false)
+        val activeDownload = ActiveDownload(fileName, displayName, link, source, account, document, location, parentObj)
+        document?.size?.let { if (it > 0) activeDownload.total = it }
+        synchronized(active) { active[fileName] = activeDownload }
+        notifyListeners()
         val center = NotificationCenter.getInstance(account)
         val observer = object : NotificationCenter.NotificationCenterDelegate {
             override fun didReceivedNotification(id: Int, acc: Int, vararg args: Any?) {
@@ -252,11 +325,16 @@ object DownloadByLinkHelper {
                     NotificationCenter.fileLoadProgressChanged -> {
                         val loaded = args.getOrNull(1) as? Long ?: return
                         val total = args.getOrNull(2) as? Long ?: return
-                        if (total > 0) {
-                            onStatus("$displayName — ${(loaded * 100 / total)}%")
+                        activeDownload.loaded = loaded
+                        if (total > 0) activeDownload.total = total
+                        if (!activeDownload.paused) {
+                            onStatus("$displayName — ${activeDownload.percent}%")
                         }
+                        notifyListeners()
                     }
                     NotificationCenter.fileLoaded -> {
+                        if (activeDownload.paused) return
+                        synchronized(active) { active.remove(fileName) }
                         center.removeObserver(this, NotificationCenter.fileLoadProgressChanged)
                         center.removeObserver(this, NotificationCenter.fileLoaded)
                         center.removeObserver(this, NotificationCenter.fileLoadFailed)
@@ -265,20 +343,24 @@ object DownloadByLinkHelper {
                         upsertHistory(
                             HistoryEntry(
                                 displayName, link, "Downloaded",
-                                System.currentTimeMillis(), file?.absolutePath.orEmpty(),
+                                System.currentTimeMillis(), file?.absolutePath.orEmpty(), source,
                             )
                         )
                         onStatus(LocaleController.formatString(R.string.InuDownloadDone, displayName))
+                        notifyListeners()
                         onChanged()
                     }
                     NotificationCenter.fileLoadFailed -> {
+                        if (activeDownload.paused) return
+                        synchronized(active) { active.remove(fileName) }
                         center.removeObserver(this, NotificationCenter.fileLoadProgressChanged)
                         center.removeObserver(this, NotificationCenter.fileLoaded)
                         center.removeObserver(this, NotificationCenter.fileLoadFailed)
                         upsertHistory(
-                            HistoryEntry(displayName, link, "Failed", System.currentTimeMillis(), "")
+                            HistoryEntry(displayName, link, "Failed", System.currentTimeMillis(), "", source)
                         )
                         onStatus(LocaleController.formatString(R.string.InuDownloadFailed, displayName))
+                        notifyListeners()
                         onChanged()
                     }
                 }
@@ -288,11 +370,10 @@ object DownloadByLinkHelper {
         center.addObserver(observer, NotificationCenter.fileLoaded)
         center.addObserver(observer, NotificationCenter.fileLoadFailed)
 
-        val parent = MessageObject(account, message, false, false)
         if (document != null) {
-            loader.loadFile(document, parent, FileLoader.PRIORITY_HIGH, 1)
+            loader.loadFile(document, parentObj, FileLoader.PRIORITY_HIGH, 1)
         } else if (location != null) {
-            loader.loadFile(location, parent, "jpg", FileLoader.PRIORITY_HIGH, 1)
+            loader.loadFile(location, parentObj, "jpg", FileLoader.PRIORITY_HIGH, 1)
         }
     }
 }

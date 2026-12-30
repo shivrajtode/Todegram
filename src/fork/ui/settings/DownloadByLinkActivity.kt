@@ -2,11 +2,13 @@ package desu.inugram.ui.settings
 
 import android.content.Context
 import android.text.InputType
+import android.text.TextUtils
 import android.view.Gravity
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.TextView
 import desu.inugram.helpers.DownloadByLinkHelper
 import desu.inugram.helpers.InuUtils
@@ -20,6 +22,7 @@ import org.telegram.ui.Components.LayoutHelper
 import org.telegram.ui.Components.UItem
 import org.telegram.ui.Components.UniversalAdapter
 import java.io.File
+import java.util.Locale
 
 class DownloadByLinkActivity : SettingsPageActivity() {
     override fun getTitle(): CharSequence = LocaleController.getString(R.string.InuDownloadByLink)
@@ -28,27 +31,117 @@ class DownloadByLinkActivity : SettingsPageActivity() {
     private var input: EditText? = null
     private var status: TextView? = null
     private var historyEntries: List<DownloadByLinkHelper.HistoryEntry> = emptyList()
+    private var activeCount = -1
+
+    private class ActiveRow(val bar: ProgressBar, val info: TextView, val button: Button)
+    private val activeRows = HashMap<String, ActiveRow>()
+
+    private val listener: () -> Unit = {
+        val actives = DownloadByLinkHelper.activeDownloads()
+        if (actives.size != activeCount) {
+            listView?.adapter?.update(true)
+        } else {
+            actives.forEach { updateActiveRow(it) }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        DownloadByLinkHelper.addListener(listener)
+        listView?.adapter?.update(true)
+    }
+
+    override fun onPause() {
+        DownloadByLinkHelper.removeListener(listener)
+        super.onPause()
+    }
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
         items.add(UItem.asCustom(getOrCreateHeader()))
         items.add(UItem.asShadow(LocaleController.getString(R.string.InuDownloadByLinkInfo)))
+
+        // Section 1: Downloading (active + paused), progress next to each file
+        val actives = DownloadByLinkHelper.activeDownloads()
+        activeCount = actives.size
+        activeRows.clear()
+        items.add(UItem.asHeader(LocaleController.getString(R.string.InuDownloading)))
+        if (actives.isEmpty()) {
+            items.add(UItem.asShadow(LocaleController.getString(R.string.InuDownloadNoHistory)))
+        } else {
+            actives.forEach { items.add(UItem.asCustom(activeRowView(it))) }
+            items.add(UItem.asShadow(null))
+        }
+
+        // Section 2: Downloaded history
         items.add(UItem.asHeader(LocaleController.getString(R.string.InuDownloadHistory)))
+        val activeLinks = actives.map { it.link }.toSet()
         historyEntries = DownloadByLinkHelper.history()
+            .filter { it.link !in activeLinks || it.status == "Downloaded" }
         if (historyEntries.isEmpty()) {
             items.add(UItem.asShadow(LocaleController.getString(R.string.InuDownloadNoHistory)))
         } else {
             historyEntries.forEachIndexed { index, entry ->
-                items.add(
-                    UItem.asButton(
-                        HISTORY_BASE + index,
-                        R.drawable.msg_download,
-                        entry.name,
-                        entry.status,
-                    )
-                )
+                val sub = listOf(entry.source.takeIf { it.isNotEmpty() }
+                    ?.let { LocaleController.formatString(R.string.InuDownloadFrom, it) },
+                    entry.status).filterNotNull().joinToString(" • ")
+                items.add(UItem.asButton(HISTORY_BASE + index, R.drawable.msg_download, entry.name, sub))
             }
             items.add(UItem.asShadow(null))
         }
+    }
+
+    private fun fmtMb(bytes: Long): String =
+        String.format(Locale.US, "%.1f MB", bytes / 1048576.0)
+
+    private fun updateActiveRow(d: DownloadByLinkHelper.ActiveDownload) {
+        val row = activeRows[d.fileName] ?: return
+        row.bar.progress = d.percent
+        val state = if (d.paused) LocaleController.getString(R.string.InuDownloadPaused)
+            else LocaleController.getString(R.string.InuDownloading)
+        val size = if (d.total > 0) "${fmtMb(d.loaded)} / ${fmtMb(d.total)}" else fmtMb(d.loaded)
+        val from = d.source.takeIf { it.isNotEmpty() }
+            ?.let { LocaleController.formatString(R.string.InuDownloadFrom, it) + " • " } ?: ""
+        row.info.text = "$from$state • ${d.percent}% • $size"
+        row.button.text = LocaleController.getString(
+            if (d.paused) R.string.InuDownloadResume else R.string.InuDownloadPause)
+    }
+
+    private fun activeRowView(d: DownloadByLinkHelper.ActiveDownload): View {
+        val ctx: Context = context ?: return View(parentActivity)
+        val container = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite))
+            setPadding(dp(21f), dp(10f), dp(21f), dp(10f))
+        }
+        val name = TextView(ctx).apply {
+            text = d.displayName
+            setTextColor(Theme.getColor(Theme.key_dialogTextBlack))
+            textSize = 16f
+            maxLines = 2
+            ellipsize = TextUtils.TruncateAt.MIDDLE
+        }
+        container.addView(name, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT))
+        val info = TextView(ctx).apply {
+            setTextColor(Theme.getColor(Theme.key_dialogTextGray2))
+            textSize = 13f
+            setPadding(0, dp(2f), 0, 0)
+        }
+        container.addView(info, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT))
+        val bar = ProgressBar(ctx, null, android.R.attr.progressBarStyleHorizontal).apply {
+            max = 100
+            progress = d.percent
+        }
+        container.addView(bar, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0f, 6f, 0f, 0f))
+        val button = Button(ctx).apply {
+            setOnClickListener {
+                if (d.paused) DownloadByLinkHelper.resume(d) else DownloadByLinkHelper.pause(d)
+                updateActiveRow(d)
+            }
+        }
+        container.addView(button, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, 0f, 6f, 0f, 0f))
+        activeRows[d.fileName] = ActiveRow(bar, info, button)
+        updateActiveRow(d)
+        return container
     }
 
     private fun getOrCreateHeader(): View {
@@ -73,10 +166,7 @@ class DownloadByLinkActivity : SettingsPageActivity() {
             text = LocaleController.getString(R.string.InuDownloadStart)
             setOnClickListener { startDownload(edit.text.toString()) }
         }
-        container.addView(
-            button,
-            LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0f, 8f, 0f, 0f),
-        )
+        container.addView(button, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0f, 8f, 0f, 0f))
         val statusView = TextView(ctx).apply {
             setTextColor(Theme.getColor(Theme.key_dialogTextGray2))
             textSize = 14f
@@ -91,14 +181,9 @@ class DownloadByLinkActivity : SettingsPageActivity() {
 
     private fun startDownload(link: String) {
         DownloadByLinkHelper.download(
-            this,
-            link,
-            onStatus = { text ->
-                AndroidUtilities.runOnUIThread { status?.text = text }
-            },
-            onChanged = {
-                AndroidUtilities.runOnUIThread { listView?.adapter?.update(true) }
-            },
+            this, link,
+            onStatus = { text -> AndroidUtilities.runOnUIThread { status?.text = text } },
+            onChanged = { AndroidUtilities.runOnUIThread { listView?.adapter?.update(true) } },
         )
     }
 
@@ -109,9 +194,7 @@ class DownloadByLinkActivity : SettingsPageActivity() {
         if (file != null && file.exists()) {
             val activity = parentActivity ?: return
             if (!AndroidUtilities.openForView(file, entry.name, "application/octet-stream", activity, resourceProvider, false)) {
-                BulletinFactory.of(this)
-                    .createSimpleBulletin(R.raw.chats_infotip, entry.name)
-                    .show()
+                BulletinFactory.of(this).createSimpleBulletin(R.raw.chats_infotip, entry.name).show()
             }
         } else {
             input?.setText(entry.link)
