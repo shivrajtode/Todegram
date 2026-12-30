@@ -29,6 +29,7 @@ import android.widget.ScrollView
 import androidx.core.content.edit
 import desu.inugram.InuConfig
 // #if PLUGINS
+import desu.inugram.helpers.DownloadByLinkHelper
 import desu.inugram.helpers.plugins.ui.ActionKey
 import desu.inugram.helpers.plugins.ui.ActionRow
 import desu.inugram.helpers.plugins.PluginImportHelper
@@ -745,7 +746,24 @@ object ChatHelper {
         selectedObjectGroup: MessageObject.GroupedMessages?,
     ): Boolean {
         val rowAtTop = bottom.isNotEmpty() && InuConfig.MESSAGE_MENU_QUICK_ACTIONS_TOP.value
-        if ((bottom.isEmpty() || rowAtTop) && viewsAdder == null) return false
+        // Fast Download row for every file/document message (zip/apk/etc, all types)
+        val fileMessage = selectedObject?.takeIf { it.getDocument() != null }
+        if ((bottom.isEmpty() || rowAtTop) && viewsAdder == null && fileMessage == null) return false
+        if (fileMessage != null) {
+            popupLayout.addView(
+                ActionBarPopupWindow.GapView(context, resourcesProvider),
+                LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 8)
+            )
+            val cell = ActionBarMenuSubItem(context, true, false, resourcesProvider)
+            cell.setItemHeight(44)
+            cell.setTextAndIcon(LocaleController.getString(R.string.InuFastDownload), R.drawable.msg_download)
+            cell.setOnClickListener {
+                activity.closeMenu()
+                fileMessage.messageOwner?.let { DownloadByLinkHelper.downloadMessage(activity, it) }
+            }
+            popupLayout.addView(cell, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT))
+            if ((bottom.isEmpty() || rowAtTop) && viewsAdder == null) return true
+        }
 
         popupLayout.addView(
             ActionBarPopupWindow.GapView(context, resourcesProvider),

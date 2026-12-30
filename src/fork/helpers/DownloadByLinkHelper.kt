@@ -255,6 +255,13 @@ object DownloadByLinkHelper {
         }
     }
 
+    /** Long-press menu entry: same fast download for any file/document message. */
+    fun downloadMessage(fragment: BaseFragment, message: TLRPC.Message) {
+        val link = "message:" + (message.peer_id?.channel_id ?: message.peer_id?.chat_id ?: message.peer_id?.user_id ?: 0) + "/" + message.id
+        startFileDownload(fragment, link, message, onStatus = {}, onChanged = {})
+        fragment.presentFragment(DownloadByLinkActivity())
+    }
+
     private fun startFileDownload(
         fragment: BaseFragment,
         link: String,
