@@ -106,12 +106,12 @@ class DownloadByLinkActivity : SettingsPageActivity() {
         val container = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite))
-            setPadding(dp(21f), dp(10f), dp(21f), dp(10f))
+            setPadding(dp(21f), dp(12f), dp(21f), dp(12f))
         }
         val name = TextView(ctx).apply {
             text = d.displayName
             setTextColor(Theme.getColor(Theme.key_dialogTextBlack))
-            textSize = 16f
+            textSize = 15f
             maxLines = 2
             ellipsize = TextUtils.TruncateAt.MIDDLE
         }
@@ -133,7 +133,8 @@ class DownloadByLinkActivity : SettingsPageActivity() {
                 updateActiveRow(d)
             }
         }
-        container.addView(button, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, 0f, 6f, 0f, 0f))
+        button.minWidth = dp(110f)
+        container.addView(button, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, 0f, 8f, 0f, 0f))
         activeRows[d.fileName] = ActiveRow(bar, info, button)
         updateActiveRow(d)
         return container
@@ -145,7 +146,7 @@ class DownloadByLinkActivity : SettingsPageActivity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite))
-            setPadding(dp(21f), dp(8f), dp(12f), dp(8f))
+            setPadding(dp(21f), dp(10f), dp(12f), dp(10f))
         }
         val texts = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
         texts.addView(TextView(ctx).apply {
@@ -165,6 +166,8 @@ class DownloadByLinkActivity : SettingsPageActivity() {
         row.addView(texts, LayoutHelper.createLinear(0, LayoutHelper.WRAP_CONTENT, 1f))
         row.addView(Button(ctx).apply {
             text = LocaleController.getString(R.string.InuDownloadDelete)
+            textSize = 13f
+            minWidth = dp(76f)
             setOnClickListener {
                 DownloadByLinkHelper.deleteHistory(entry)
                 listView?.adapter?.update(true)
@@ -192,7 +195,7 @@ class DownloadByLinkActivity : SettingsPageActivity() {
         val container = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite))
-            setPadding(dp(21f), dp(12f), dp(21f), dp(12f))
+            setPadding(dp(21f), dp(14f), dp(21f), dp(14f))
         }
         val edit = EditText(ctx).apply {
             setTextColor(Theme.getColor(Theme.key_dialogTextBlack))
