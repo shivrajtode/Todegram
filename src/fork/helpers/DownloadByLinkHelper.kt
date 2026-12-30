@@ -44,6 +44,7 @@ object DownloadByLinkHelper {
         val document: TLRPC.Document?,
         val location: ImageLocation?,
         val parent: MessageObject,
+        val photoSize: TLRPC.PhotoSize? = null,
     ) {
         @Volatile var loaded: Long = 0
         @Volatile var total: Long = 0
@@ -69,7 +70,7 @@ object DownloadByLinkHelper {
         val loader = FileLoader.getInstance(download.account)
         // cancelLoadFile stops transfer; partial file stays, resume continues it
         download.document?.let { loader.cancelLoadFile(it, false) }
-        download.location?.let { loader.cancelLoadFile(it, false) }
+        download.photoSize?.let { loader.cancelLoadFile(it, false) }
         upsertHistory(HistoryEntry(download.displayName, download.link, "Paused", System.currentTimeMillis(), "", download.source))
         notifyListeners()
     }
@@ -278,6 +279,7 @@ object DownloadByLinkHelper {
         val loader = FileLoader.getInstance(account)
         val document: TLRPC.Document?
         val location: ImageLocation?
+        var photoSizeForCancel: TLRPC.PhotoSize? = null
         val fileName: String
         val displayName: String
         when (val media = message.media) {
@@ -302,6 +304,7 @@ object DownloadByLinkHelper {
                 }
                 document = null
                 location = loc
+                photoSizeForCancel = size
                 fileName = FileLoader.getAttachFileName(size, "jpg")
                 displayName = fileName
             }
@@ -325,7 +328,7 @@ object DownloadByLinkHelper {
         onStatus(LocaleController.formatString(R.string.InuDownloadStarted, displayName))
 
         val parentObj = MessageObject(account, message, false, false)
-        val activeDownload = ActiveDownload(fileName, displayName, link, source, account, document, location, parentObj)
+        val activeDownload = ActiveDownload(fileName, displayName, link, source, account, document, location, parentObj, photoSizeForCancel)
         document?.size?.let { if (it > 0) activeDownload.total = it }
         synchronized(active) { active[fileName] = activeDownload }
         notifyListeners()
