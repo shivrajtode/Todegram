@@ -65,6 +65,15 @@ class PluginReposActivity : SettingsPageActivity(), NotificationCenter.Notificat
         super.onResume()
         PluginManager.ensureLoaded()
         PluginManager.addOnChangedListener(onPluginsChanged)
+        // built-in plugin catalog, like entinyGram: seed once, user can remove it
+        if (desu.inugram.InuConfig.PLUGIN_REPOS.value.isBlank()) {
+            PluginRepos.addRepo(currentAccount, "entinyGramPlugins") { error ->
+                if (error == null) {
+                    checkUpdates()
+                    loadChannels()
+                }
+            }
+        }
         checkUpdates()
         loadChannels()
     }

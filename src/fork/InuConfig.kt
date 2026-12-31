@@ -151,7 +151,7 @@ object InuConfig {
     val M3_BOTTOM_TABS = BoolItem("m3_bottom_tabs", false)
 
     @JvmField
-    val PLUGINS_ENABLED = BoolItem("plugins_enabled", false)
+    val PLUGINS_ENABLED = BoolItem("plugins_enabled", true)
 
     // json: ordered [{id, file, enabled}] — install id + source file + middleware order + per-plugin
     // enabled. the install ids live here and nowhere else, so losing it wipes every plugin's storage.
