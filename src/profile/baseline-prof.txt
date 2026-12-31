@@ -1,2 +1,8 @@
 HSPLdesu/inugram/helpers/plugins/**->**(**)**
 HSPLdesu/inugram/core/plugins/**->**(**)**
+HSPLdesu/inugram/InuConfig;->**(**)**
+HSPLdesu/inugram/InuHooks;->**(**)**
+HSPLdesu/inugram/helpers/GhostHelper;->**(**)**
+HSPLdesu/inugram/helpers/DownloadByLinkHelper;->**(**)**
+HSPLdesu/inugram/helpers/update/**->**(**)**
+HSPLdesu/inugram/ui/settings/**->**(**)**

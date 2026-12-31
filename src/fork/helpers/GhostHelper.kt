@@ -38,10 +38,24 @@ object GhostHelper {
             InuConfig.GHOST_HIDE_TYPING.value || InuConfig.GHOST_HIDE_STORY_VIEWS.value ||
             InuConfig.GHOST_HIDE_VOICE_READ.value
 
+    // parsed once and cached: this runs on the packet path, so no string
+    // splitting per request while Ghost Mode is on
+    @Volatile
+    private var cachedExceptionsRaw: String? = null
+
+    @Volatile
+    private var cachedExceptions: Set<Long> = emptySet()
+
     /** Dialog ids where Ghost Mode does not apply (normal read/typing/story). */
-    fun exceptions(): Set<Long> =
-        InuConfig.GHOST_EXCEPTIONS.value.split(',')
+    fun exceptions(): Set<Long> {
+        val raw = InuConfig.GHOST_EXCEPTIONS.value
+        if (raw == cachedExceptionsRaw) return cachedExceptions
+        val parsed = if (raw.isBlank()) emptySet() else raw.split(',')
             .mapNotNull { it.trim().toLongOrNull() }.toSet()
+        cachedExceptionsRaw = raw
+        cachedExceptions = parsed
+        return parsed
+    }
 
     fun setExceptions(ids: Collection<Long>) {
         InuConfig.GHOST_EXCEPTIONS.value = ids.joinToString(",")
