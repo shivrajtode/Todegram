@@ -966,7 +966,7 @@ object InuConfig {
     @JvmField
     val MAP_PREVIEW_PROVIDER = MapPreviewProviderItem()
 
-    class UpdatesEnabledItem : BoolItem("updates_enabled", false, exportable = false) {
+    class UpdatesEnabledItem : BoolItem("updates_enabled", true, exportable = false) {
         override fun read(prefs: SharedPreferences): Boolean {
             // compat, remove after a few months
             if (!prefs.contains(key) && prefs.contains("update_channel")) {

@@ -56,7 +56,7 @@ object UpdateHelper {
     fun getVersionInfoString(): String {
         return LocaleController.formatString(
             R.string.InuVersion,
-            packageInfo.versionCode,
+            TODEGRAM_VERSION,
             stockVersionName,
             BuildConfig.STOCK_VERSION_CODE,
             LocaleController.getString(
@@ -658,7 +658,7 @@ object UpdateHelper {
     // ---- Todegram GitHub releases: What's New changelogs + update popup ----
 
     /** Version of this build; bump together with every GitHub release tag. */
-    const val TODEGRAM_VERSION = "1.0.6"
+    const val TODEGRAM_VERSION = "1.0.7"
     private const val GITHUB_RELEASES_URL =
         "https://api.github.com/repos/shivrajtode/Todegram/releases?per_page=20"
 
@@ -667,6 +667,7 @@ object UpdateHelper {
         val name: String,
         val body: String,
         val apkUrl: String?,
+        val prerelease: Boolean = false,
     )
 
     @Volatile
@@ -703,6 +704,7 @@ object UpdateHelper {
                             obj.optString("name"),
                             obj.optString("body"),
                             apkUrl,
+                            obj.optBoolean("prerelease"),
                         )
                     )
                 }
@@ -715,9 +717,9 @@ object UpdateHelper {
     private fun versionParts(tag: String): List<Int> =
         tag.trim().removePrefix("v").split(".").map { it.filter { c -> c.isDigit() }.toIntOrNull() ?: 0 }
 
-    private fun isNewer(tag: String): Boolean {
+    fun isNewerRelease(tag: String, localVersion: String = TODEGRAM_VERSION): Boolean {
         val remote = versionParts(tag)
-        val local = versionParts(TODEGRAM_VERSION)
+        val local = versionParts(localVersion)
         for (i in 0 until maxOf(remote.size, local.size)) {
             val r = remote.getOrElse(i) { 0 }
             val l = local.getOrElse(i) { 0 }
@@ -726,31 +728,76 @@ object UpdateHelper {
         return false
     }
 
+    sealed class GitHubCheckResult {
+        object UpToDate : GitHubCheckResult()
+        data class UpdateAvailable(val release: GitHubRelease) : GitHubCheckResult()
+        data class Error(val message: String) : GitHubCheckResult()
+    }
+
+    /**
+     * The one update check, used by both the automatic popup and About > Check now.
+     * Compares the newest stable GitHub release tag against this build's release
+     * version (TODEGRAM_VERSION). Android versionCode stays 1 for install-over,
+     * so it must never be used for this comparison.
+     */
+    fun checkGitHubUpdate(callback: (GitHubCheckResult) -> Unit) {
+        loadGitHubReleases { releases ->
+            if (releases == null) {
+                callback(GitHubCheckResult.Error("network"))
+                return@loadGitHubReleases
+            }
+            InuConfig.UPDATE_LAST_CHECK_MS.value = System.currentTimeMillis()
+            val latest = releases
+                .filter { !it.prerelease && it.tag.isNotBlank() }
+                .maxWithOrNull { a, b ->
+                    val pa = versionParts(a.tag)
+                    val pb = versionParts(b.tag)
+                    var cmp = 0
+                    for (i in 0 until maxOf(pa.size, pb.size)) {
+                        cmp = pa.getOrElse(i) { 0 }.compareTo(pb.getOrElse(i) { 0 })
+                        if (cmp != 0) break
+                    }
+                    cmp
+                }
+            if (latest == null || !isNewerRelease(latest.tag)) {
+                callback(GitHubCheckResult.UpToDate)
+            } else {
+                callback(GitHubCheckResult.UpdateAvailable(latest))
+            }
+        }
+    }
+
+    fun showGitHubUpdateDialog(activity: android.app.Activity, latest: GitHubRelease) {
+        if (activity.isFinishing) return
+        val version = latest.tag.removePrefix("v")
+        AlertDialog.Builder(activity)
+            .setTitle(LocaleController.getString(R.string.InuUpdateAvailable))
+            .setMessage(
+                LocaleController.formatString(R.string.InuUpdateAvailableInfo, version) +
+                    if (latest.body.isNotBlank()) "\n\n" + latest.body.trim() else ""
+            )
+            .setPositiveButton(LocaleController.getString(R.string.InuUpdateNow)) { _, _ ->
+                val url = latest.apkUrl
+                    ?: "https://github.com/shivrajtode/Todegram/releases/latest/download/Todegram.apk"
+                runCatching {
+                    activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                }
+            }
+            .setNegativeButton(LocaleController.getString(R.string.InuUpdateLater), null)
+            .show()
+    }
+
     /** Shows an update popup when a newer release is pushed to our GitHub repo. */
     fun maybeShowGitHubUpdate(activity: LaunchActivity) {
+        // Once per app start, with no time-interval gate: an interval here meant a
+        // release pushed after the last check stayed invisible for hours.
         if (gitHubUpdateChecked || ParanoiaHelper.isDisguised()) return
-        if (System.currentTimeMillis() - InuConfig.UPDATE_LAST_CHECK_MS.value < CHECK_INTERVAL_MS) return
+        if (!InuConfig.UPDATES_ENABLED.value) return
         gitHubUpdateChecked = true
-        loadGitHubReleases { releases ->
-            InuConfig.UPDATE_LAST_CHECK_MS.value = System.currentTimeMillis()
-            val latest = releases?.firstOrNull() ?: return@loadGitHubReleases
-            if (!isNewer(latest.tag) || activity.isFinishing) return@loadGitHubReleases
-            val version = latest.tag.removePrefix("v")
-            AlertDialog.Builder(activity)
-                .setTitle(LocaleController.getString(R.string.InuUpdateAvailable))
-                .setMessage(
-                    LocaleController.formatString(R.string.InuUpdateAvailableInfo, version) +
-                        if (latest.body.isNotBlank()) "\n\n" + latest.body.trim() else ""
-                )
-                .setPositiveButton(LocaleController.getString(R.string.InuUpdateNow)) { _, _ ->
-                    val url = latest.apkUrl
-                        ?: "https://github.com/shivrajtode/Todegram/releases/latest/download/Todegram.apk"
-                    runCatching {
-                        activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-                    }
-                }
-                .setNegativeButton(LocaleController.getString(R.string.InuUpdateLater), null)
-                .show()
+        checkGitHubUpdate { result ->
+            if (result is GitHubCheckResult.UpdateAvailable) {
+                showGitHubUpdateDialog(activity, result.release)
+            }
         }
     }
 }

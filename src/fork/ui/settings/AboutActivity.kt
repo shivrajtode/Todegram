@@ -182,29 +182,30 @@ class AboutActivity : SettingsPageActivity(), NotificationCenter.NotificationCen
     private fun runManualCheck() {
         isChecking = true
         listView.adapter.update(true)
-        UpdateHelper.check { result ->
+        // Manual check always hits GitHub fresh (no interval) and only says
+        // "latest" when the newest release tag is really not newer than us.
+        UpdateHelper.checkGitHubUpdate { result ->
             AndroidUtilities.runOnUIThread {
                 isChecking = false
                 listView?.adapter?.update(true)
-                val msg: CharSequence = when (result) {
-                    UpdateHelper.CheckResult.InFlight ->
-                        LocaleController.getString(R.string.Checking)
+                when (result) {
+                    UpdateHelper.GitHubCheckResult.UpToDate ->
+                        BulletinFactory.of(this).createSimpleBulletin(
+                            R.raw.chats_infotip,
+                            LocaleController.getString(R.string.InuUpdateUpToDate),
+                        ).show()
 
-                    UpdateHelper.CheckResult.UpToDate ->
-                        LocaleController.getString(R.string.InuUpdateUpToDate)
-
-                    is UpdateHelper.CheckResult.Updated -> {
-                        val ctx = context ?: return@runOnUIThread
-                        ApplicationLoader.applicationLoaderInstance?.showUpdateAppPopup(
-                            ctx, result.update, UserConfig.selectedAccount,
-                        )
-                        return@runOnUIThread
+                    is UpdateHelper.GitHubCheckResult.UpdateAvailable -> {
+                        val activity = parentActivity ?: return@runOnUIThread
+                        UpdateHelper.showGitHubUpdateDialog(activity, result.release)
                     }
 
-                    is UpdateHelper.CheckResult.Error ->
-                        LocaleController.formatString(R.string.InuUpdateError, result.message)
+                    is UpdateHelper.GitHubCheckResult.Error ->
+                        BulletinFactory.of(this).createSimpleBulletin(
+                            R.raw.chats_infotip,
+                            LocaleController.formatString(R.string.InuUpdateError, result.message),
+                        ).show()
                 }
-                BulletinFactory.of(this).createSimpleBulletin(R.raw.chats_infotip, msg).show()
             }
         }
     }
