@@ -1,12 +1,15 @@
 package desu.inugram.ui.settings
 
+import android.os.Bundle
 import android.view.View
 import desu.inugram.InuConfig
+import desu.inugram.helpers.GhostHelper
 import desu.inugram.helpers.InuUtils
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
 import org.telegram.ui.Components.UItem
 import org.telegram.ui.Components.UniversalAdapter
+import org.telegram.ui.GroupCreateActivity
 
 class GhostModeActivity : SettingsPageActivity() {
     override fun getTitle(): CharSequence = LocaleController.getString(R.string.InuGhostMode)
@@ -72,10 +75,39 @@ class GhostModeActivity : SettingsPageActivity() {
                 effective(InuConfig.GHOST_HIDE_VOICE_READ),
             )
         )
+        items.add(UItem.asShadow(LocaleController.getString(R.string.InuGhostExceptionsInfo)))
+        val count = GhostHelper.exceptions().size
+        items.add(
+            UItem.asButton(
+                BUTTON_EXCEPTIONS,
+                LocaleController.getString(R.string.InuGhostExceptions),
+                if (count == 0) LocaleController.getString(R.string.InuGhostExceptionsNone)
+                else count.toString(),
+            )
+        )
         items.add(UItem.asShadow(null))
     }
 
+    private fun openExceptionsPicker() {
+        val args = Bundle().apply {
+            putBoolean("isNeverShare", true)
+            putInt("chatAddType", 2)
+            putBoolean("inu_allowChannels", true)
+        }
+        val fragment = GroupCreateActivity(args)
+        fragment.select(ArrayList(GhostHelper.exceptions()), false, false)
+        fragment.setDelegate { _, _, ids ->
+            GhostHelper.setExceptions(ids)
+            listView?.adapter?.update(true)
+        }
+        presentFragment(fragment)
+    }
+
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
+        if (item.id == BUTTON_EXCEPTIONS) {
+            openExceptionsPicker()
+            return
+        }
         val config = when (item.id) {
             TOGGLE_FULLY -> InuConfig.GHOST_FULLY
             TOGGLE_HIDE_READ -> InuConfig.GHOST_HIDE_READ
@@ -109,6 +141,7 @@ class GhostModeActivity : SettingsPageActivity() {
             InuConfig.GHOST_HIDE_STORY_VIEWS,
             InuConfig.GHOST_HIDE_VOICE_READ,
         )
+        private val BUTTON_EXCEPTIONS = InuUtils.generateId()
         private val TOGGLE_FULLY = InuUtils.generateId()
         private val TOGGLE_HIDE_READ = InuUtils.generateId()
         private val TOGGLE_MARK_READ_AFTER_SEND = InuUtils.generateId()

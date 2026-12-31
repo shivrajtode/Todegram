@@ -1073,6 +1073,9 @@ object InuConfig {
     val GHOST_HIDE_VOICE_READ = BoolItem("ghost_hide_voice_read", false)
 
     @JvmField
+    val GHOST_EXCEPTIONS = StringItem("ghost_exceptions", "")
+
+    @JvmField
     val FASTER_UPLOADS = BoolItem("faster_uploads", true)
 
     @JvmField

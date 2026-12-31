@@ -3,6 +3,7 @@ package desu.inugram.helpers
 import android.os.Handler
 import android.os.Looper
 import desu.inugram.InuConfig
+import org.telegram.messenger.DialogObject
 import org.telegram.tgnet.ConnectionsManager
 import org.telegram.tgnet.TLObject
 import org.telegram.tgnet.TLRPC
@@ -37,6 +38,21 @@ object GhostHelper {
             InuConfig.GHOST_HIDE_TYPING.value || InuConfig.GHOST_HIDE_STORY_VIEWS.value ||
             InuConfig.GHOST_HIDE_VOICE_READ.value
 
+    /** Dialog ids where Ghost Mode does not apply (normal read/typing/story). */
+    fun exceptions(): Set<Long> =
+        InuConfig.GHOST_EXCEPTIONS.value.split(',')
+            .mapNotNull { it.trim().toLongOrNull() }.toSet()
+
+    fun setExceptions(ids: Collection<Long>) {
+        InuConfig.GHOST_EXCEPTIONS.value = ids.joinToString(",")
+    }
+
+    private fun isException(peer: TLRPC.InputPeer?): Boolean =
+        peer != null && DialogObject.getPeerDialogId(peer) in exceptions()
+
+    private fun isExceptionChannel(channel: TLRPC.InputChannel?): Boolean =
+        channel != null && (-1000000000000L - channel.channel_id) in exceptions()
+
     /**
      * Called from ConnectionsManager before a request is sent.
      * Returns null to let the request go, or a fake response to block it.
@@ -47,33 +63,40 @@ object GhostHelper {
         if (System.currentTimeMillis() < bypassUntilMs) return null
         return when (obj) {
             // read receipts: private chats, groups, mentions, reactions, polls, discussions, secret chats
-            is TLRPC.TL_messages_readHistory,
-            is TLRPC.TL_messages_readMentions,
-            is TLRPC.TL_messages_readReactions,
-            is TLRPC.TL_messages_readPollVotes,
+            is TLRPC.TL_messages_readHistory ->
+                if (hideRead() && !isException(obj.peer)) TLRPC.TL_messages_affectedHistory() else null
+            is TLRPC.TL_messages_readMentions ->
+                if (hideRead() && !isException(obj.peer)) TLRPC.TL_messages_affectedHistory() else null
+            is TLRPC.TL_messages_readReactions ->
+                if (hideRead() && !isException(obj.peer)) TLRPC.TL_messages_affectedHistory() else null
+            is TLRPC.TL_messages_readPollVotes ->
+                if (hideRead() && !isException(obj.peer)) TLRPC.TL_messages_affectedHistory() else null
             is TLRPC.TL_messages_readSavedHistory ->
                 if (hideRead()) TLRPC.TL_messages_affectedHistory() else null
-            is TLRPC.TL_channels_readHistory,
-            is TLRPC.TL_messages_readDiscussion,
+            is TLRPC.TL_channels_readHistory ->
+                if (hideRead() && !isExceptionChannel(obj.channel)) TLRPC.TL_boolTrue() else null
+            is TLRPC.TL_messages_readDiscussion ->
+                if (hideRead() && !isException(obj.peer)) TLRPC.TL_boolTrue() else null
             is TLRPC.TL_messages_readEncryptedHistory ->
                 if (hideRead()) TLRPC.TL_boolTrue() else null
             // voice / video message listened
             is TLRPC.TL_messages_readMessageContents ->
                 if (hideVoiceRead()) TLRPC.TL_messages_affectedMessages() else null
             is TLRPC.TL_channels_readMessageContents ->
-                if (hideVoiceRead()) TLRPC.TL_boolTrue() else null
+                if (hideVoiceRead() && !isExceptionChannel(obj.channel)) TLRPC.TL_boolTrue() else null
             // online status: only block "online", always allow going offline
             is TL_account.updateStatus ->
                 if (hideOnline() && !obj.offline) TLRPC.TL_boolTrue() else null
             // typing / recording / uploading
-            is TLRPC.TL_messages_setTyping,
+            is TLRPC.TL_messages_setTyping ->
+                if (hideTyping() && !isException(obj.peer)) TLRPC.TL_boolTrue() else null
             is TLRPC.TL_messages_setEncryptedTyping ->
                 if (hideTyping()) TLRPC.TL_boolTrue() else null
             // story views
             is TL_stories.TL_stories_readStories ->
-                if (hideStoryViews()) DROP else null
+                if (hideStoryViews() && !isException(obj.peer)) DROP else null
             is TL_stories.TL_stories_incrementStoryViews ->
-                if (hideStoryViews()) TLRPC.TL_boolTrue() else null
+                if (hideStoryViews() && !isException(obj.peer)) TLRPC.TL_boolTrue() else null
             // sending: optionally mark the chat read for real, once you reply
             is TLRPC.TL_messages_sendMessage -> { onSend(account, obj.peer); null }
             is TLRPC.TL_messages_sendMedia -> { onSend(account, obj.peer); null }
@@ -84,7 +107,7 @@ object GhostHelper {
     }
 
     private fun onSend(account: Int, peer: TLRPC.InputPeer?) {
-        if (peer == null || !hideRead() || !markReadAfterSend()) return
+        if (peer == null || isException(peer) || !hideRead() || !markReadAfterSend()) return
         // wait a moment so the message itself lands first, then really mark read
         Handler(Looper.getMainLooper()).postDelayed({
             bypassUntilMs = System.currentTimeMillis() + 5000

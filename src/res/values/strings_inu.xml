@@ -1155,6 +1155,9 @@
     <string name="InuGhostHideStoryViewsInfo">Watch stories without appearing in the viewers list</string>
     <string name="InuGhostHideVoiceRead">Hide voice message listened</string>
     <string name="InuGhostHideVoiceReadInfo">Others will not see that you listened to voice and video messages</string>
+    <string name="InuGhostExceptions">Exceptions</string>
+    <string name="InuGhostExceptionsInfo">Ghost Mode will not apply to these people and chats. Read receipts, typing and story views work normally for them.</string>
+    <string name="InuGhostExceptionsNone">None</string>
     <string name="InuUpdateAvailable">Update available</string>
     <string name="InuUpdateAvailableInfo">Todegram %1$s is available. Download and install it?</string>
     <string name="InuUpdateLater">Later</string>
