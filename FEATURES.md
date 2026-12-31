@@ -26,6 +26,8 @@ most things are toggleable in `Settings → Inugram`, with sensible opinionated 
 - notification icon: Telegram (default) or Inugram
 - 🐶 animated splash screen follows the selected app icon (20 Todegram icons, Android 12+)
 - ⬇️ Download by Link at the top of Chats: paste a public or private t.me message link and the file downloads directly at full speed, with download history
+- 👻 Ghost Mode in Todegram Settings: fully ghost mode, hide read receipts, mark read when you send a message, hide online status, hide typing, hide story views, hide voice-message listened
+- 🔄 What's New shows changelogs from the Todegram GitHub releases, and an update popup appears when a newer release is pushed to the repo
 - 🧩 `SfModuleEntry` bridge so Super Flasher can load Todegram.apk as a module (full in-process UI hosting still needs plugin-framework work)
 - show seconds in timestamps
 - override Telegram's detected device performance class

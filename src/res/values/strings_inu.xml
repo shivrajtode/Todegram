@@ -1139,4 +1139,24 @@
     <string name="InuDownloadByLink">Download by Link</string>
     <string name="InuDownloadByLinkHint">Paste a t.me message link</string>
     <string name="InuDownloadByLinkInfo">Paste a public or private message link. Todegram downloads its file directly at full speed, without opening the channel.</string>
+    <string name="InuGhostMode">Ghost Mode</string>
+    <string name="InuGhostModeInfo">Read chats, watch stories and stay invisible. Nothing below is sent to Telegram while it is on.</string>
+    <string name="InuGhostFully">Fully ghost mode</string>
+    <string name="InuGhostFullyInfo">Turns on every ghost option below at once</string>
+    <string name="InuGhostHideRead">Hide read receipts</string>
+    <string name="InuGhostHideReadInfo">Others will not see that you read their messages, mentions and reactions</string>
+    <string name="InuGhostMarkReadAfterSend">Mark read when you send a message</string>
+    <string name="InuGhostMarkReadAfterSendInfo">A chat stays unread for others until you send a message in it, then it is marked read</string>
+    <string name="InuGhostHideOnline">Hide online status</string>
+    <string name="InuGhostHideOnlineInfo">You always look offline. Sending a message can still show you online for a short time</string>
+    <string name="InuGhostHideTyping">Hide typing</string>
+    <string name="InuGhostHideTypingInfo">No typing, recording or uploading indicator is shown to others</string>
+    <string name="InuGhostHideStoryViews">Hide story views</string>
+    <string name="InuGhostHideStoryViewsInfo">Watch stories without appearing in the viewers list</string>
+    <string name="InuGhostHideVoiceRead">Hide voice message listened</string>
+    <string name="InuGhostHideVoiceReadInfo">Others will not see that you listened to voice and video messages</string>
+    <string name="InuUpdateAvailable">Update available</string>
+    <string name="InuUpdateAvailableInfo">Todegram %1$s is available. Download and install it?</string>
+    <string name="InuUpdateLater">Later</string>
+    <string name="InuUpdateNow">Update</string>
 </resources>

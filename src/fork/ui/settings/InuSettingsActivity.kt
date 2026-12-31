@@ -144,6 +144,13 @@ class InuSettingsActivity : SettingsPageActivity() {
                 LocaleController.getString(R.string.InuPrivacySecurity)
             )
         )
+        items.add(
+            UItem.asButton(
+                BUTTON_GHOST_MODE,
+                R.drawable.filter_mask,
+                LocaleController.getString(R.string.InuGhostMode)
+            )
+        )
         items.add(UItem.asShadow(null))
 
         items.add(
@@ -179,6 +186,7 @@ class InuSettingsActivity : SettingsPageActivity() {
             BUTTON_PLUGINS -> presentFragment(PluginsActivity())
             // #endif
             BUTTON_PRIVACY -> presentFragment(PrivacySecurityActivity())
+            BUTTON_GHOST_MODE -> presentFragment(GhostModeActivity())
             BUTTON_ABOUT -> presentFragment(AboutActivity())
             BUTTON_BACKUP -> presentFragment(BackupSettingsActivity())
         }
@@ -198,6 +206,7 @@ class InuSettingsActivity : SettingsPageActivity() {
         private val BUTTON_TRANSLATOR = InuUtils.generateId()
         private val BUTTON_PLUGINS = InuUtils.generateId()
         private val BUTTON_PRIVACY = InuUtils.generateId()
+        private val BUTTON_GHOST_MODE = InuUtils.generateId()
         private val BUTTON_ABOUT = InuUtils.generateId()
         private val BUTTON_BACKUP = InuUtils.generateId()
 

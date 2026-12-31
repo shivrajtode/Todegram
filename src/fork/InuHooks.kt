@@ -172,6 +172,7 @@ object InuHooks {
         }
         CrashReporter.maybeShowReportSheet(launchActivity)
         UpdateHelper.maybeShowWhatsNew(launchActivity)
+        UpdateHelper.maybeShowGitHubUpdate(launchActivity)
         ProxyVpnHelper.reconcile()
         DrawerHelper.refreshUpdateState()
         MediaSendDebugHelper.startWatchingCache()

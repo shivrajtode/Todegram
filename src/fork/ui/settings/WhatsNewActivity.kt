@@ -1,25 +1,25 @@
 package desu.inugram.ui.settings
 
 import android.content.Context
+import android.graphics.Typeface
+import android.util.TypedValue
 import android.view.View
+import android.widget.LinearLayout
+import android.widget.TextView
 import desu.inugram.InuConfig
 import desu.inugram.helpers.InuUtils
 import desu.inugram.helpers.update.UpdateHelper
-import desu.inugram.ui.ChangelogView
+import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
-import org.telegram.ui.ActionBar.ActionBar
-import org.telegram.ui.ActionBar.ActionBarMenuSubItem
+import org.telegram.ui.ActionBar.Theme
 import org.telegram.ui.Cells.TextCheckCell
-import org.telegram.ui.Components.BulletinFactory
 import org.telegram.ui.Components.UItem
 import org.telegram.ui.Components.UniversalAdapter
 
 class WhatsNewActivity : SettingsPageActivity() {
-    private var releaseViews: List<ChangelogView>? = null
+    private var releaseViews: List<View>? = null
     private var failed = false
-    private var showTranslation = false
-    private var translateItem: ActionBarMenuSubItem? = null
 
     override fun getTitle(): CharSequence = LocaleController.getString(R.string.InuWhatsNew)
 
@@ -31,49 +31,43 @@ class WhatsNewActivity : SettingsPageActivity() {
     override fun createView(context: Context): View {
         releaseViews = null
         failed = false
-        UpdateHelper.loadReleases(20) { releases ->
+        // changelogs come from our own GitHub repo releases
+        UpdateHelper.loadGitHubReleases { releases ->
             failed = releases == null
-            releaseViews = releases?.map { release ->
-                ChangelogView(context, currentAccount, release.changelog, ::onTranslationFailed)
-                    .also { it.showTranslation = showTranslation }
-            }
+            releaseViews = releases?.map { release -> makeReleaseView(context, release) }
             listView?.adapter?.update(true)
         }
-        return super.createView(context).also {
-            if (ChangelogView.canTranslate()) addTranslateMenu()
+        return super.createView(context)
+    }
+
+    private fun makeReleaseView(context: Context, release: UpdateHelper.GitHubRelease): View {
+        val layout = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(
+                AndroidUtilities.dp(23f), AndroidUtilities.dp(14f),
+                AndroidUtilities.dp(23f), AndroidUtilities.dp(10f),
+            )
         }
-    }
-
-    private fun addTranslateMenu() {
-        val otherItem = simpleActionBar.createMenu().addItem(0, R.drawable.ic_ab_other)
-        otherItem.contentDescription = LocaleController.getString(R.string.AccDescrMoreOptions)
-        translateItem = otherItem.addSubItem(MENU_TRANSLATE, 0, null)
-        setShowTranslation(showTranslation)
-        simpleActionBar.setActionBarMenuOnItemClick(object : ActionBar.ActionBarMenuOnItemClick() {
-            override fun onItemClick(id: Int) {
-                when (id) {
-                    -1 -> finishFragment()
-                    MENU_TRANSLATE -> setShowTranslation(!showTranslation)
-                }
+        val title = TextView(context).apply {
+            text = release.name.ifBlank { "Todegram ${release.tag}" }
+            setTextSize(TypedValue.COMPLEX_UNIT_DIP, 17f)
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText))
+        }
+        layout.addView(title)
+        val bodyText = release.body.trim()
+            .replace(Regex("(?m)^#{1,6}\\s*"), "")
+            .replace("**", "")
+        if (bodyText.isNotBlank()) {
+            val body = TextView(context).apply {
+                text = bodyText
+                setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15f)
+                setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText))
+                setPadding(0, AndroidUtilities.dp(6f), 0, 0)
             }
-        })
-    }
-
-    private fun setShowTranslation(show: Boolean) {
-        showTranslation = show
-        translateItem?.setTextAndIcon(
-            LocaleController.getString(if (show) R.string.InuInstantViewShowOriginal else R.string.TranslateMessage),
-            if (show) R.drawable.msg_reset else R.drawable.msg_translate,
-        )
-        releaseViews?.forEach { it.showTranslation = show }
-    }
-
-    private fun onTranslationFailed() {
-        if (!showTranslation) return
-        setShowTranslation(false)
-        BulletinFactory.of(this)
-            .createErrorBulletin(LocaleController.getString(R.string.TranslationFailedAlert1))
-            .show()
+            layout.addView(body)
+        }
+        return layout
     }
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
@@ -104,6 +98,5 @@ class WhatsNewActivity : SettingsPageActivity() {
 
     companion object {
         private val TOGGLE_SHOW_ON_UPDATE = InuUtils.generateId()
-        private const val MENU_TRANSLATE = 1
     }
 }

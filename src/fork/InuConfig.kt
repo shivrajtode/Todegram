@@ -1052,6 +1052,27 @@ object InuConfig {
     val SMOOTH_MODE = BoolItem("smooth_mode", false)
 
     @JvmField
+    val GHOST_FULLY = BoolItem("ghost_fully", false)
+
+    @JvmField
+    val GHOST_HIDE_READ = BoolItem("ghost_hide_read", false)
+
+    @JvmField
+    val GHOST_MARK_READ_AFTER_SEND = BoolItem("ghost_mark_read_after_send", false)
+
+    @JvmField
+    val GHOST_HIDE_ONLINE = BoolItem("ghost_hide_online", false)
+
+    @JvmField
+    val GHOST_HIDE_TYPING = BoolItem("ghost_hide_typing", false)
+
+    @JvmField
+    val GHOST_HIDE_STORY_VIEWS = BoolItem("ghost_hide_story_views", false)
+
+    @JvmField
+    val GHOST_HIDE_VOICE_READ = BoolItem("ghost_hide_voice_read", false)
+
+    @JvmField
     val FASTER_UPLOADS = BoolItem("faster_uploads", true)
 
     @JvmField

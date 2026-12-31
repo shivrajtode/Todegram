@@ -27,6 +27,10 @@ import org.telegram.tgnet.ConnectionsManager
 import org.telegram.tgnet.SerializedData
 import org.telegram.tgnet.TLRPC
 import org.telegram.tgnet.tl.TL_iv
+import android.content.Intent
+import android.net.Uri
+import org.json.JSONArray
+import org.telegram.ui.ActionBar.AlertDialog
 import org.telegram.ui.Components.BulletinFactory
 import org.telegram.ui.LaunchActivity
 import java.lang.ref.WeakReference
@@ -650,4 +654,103 @@ object UpdateHelper {
     private data class CurrentBuild(
         val versionCode: Int,
     )
+
+    // ---- Todegram GitHub releases: What's New changelogs + update popup ----
+
+    /** Version of this build; bump together with every GitHub release tag. */
+    const val TODEGRAM_VERSION = "1.0.4"
+    private const val GITHUB_RELEASES_URL =
+        "https://api.github.com/repos/shivrajtode/Todegram/releases?per_page=20"
+
+    class GitHubRelease(
+        val tag: String,
+        val name: String,
+        val body: String,
+        val apkUrl: String?,
+    )
+
+    @Volatile
+    private var gitHubUpdateChecked = false
+
+    fun loadGitHubReleases(callback: (List<GitHubRelease>?) -> Unit) {
+        Thread {
+            val result = runCatching {
+                val conn = (java.net.URL(GITHUB_RELEASES_URL).openConnection() as java.net.HttpURLConnection).apply {
+                    connectTimeout = 15000
+                    readTimeout = 15000
+                    setRequestProperty("Accept", "application/vnd.github+json")
+                    setRequestProperty("User-Agent", "Todegram")
+                }
+                val text = conn.inputStream.bufferedReader().use { it.readText() }
+                val array = JSONArray(text)
+                val releases = ArrayList<GitHubRelease>()
+                for (i in 0 until array.length()) {
+                    val obj = array.getJSONObject(i)
+                    if (obj.optBoolean("draft")) continue
+                    var apkUrl: String? = null
+                    val assets = obj.optJSONArray("assets")
+                    if (assets != null) {
+                        for (j in 0 until assets.length()) {
+                            val asset = assets.getJSONObject(j)
+                            if (asset.optString("name") == "Todegram.apk") {
+                                apkUrl = asset.optString("browser_download_url")
+                            }
+                        }
+                    }
+                    releases.add(
+                        GitHubRelease(
+                            obj.optString("tag_name"),
+                            obj.optString("name"),
+                            obj.optString("body"),
+                            apkUrl,
+                        )
+                    )
+                }
+                releases
+            }.getOrNull()
+            AndroidUtilities.runOnUIThread { callback(result) }
+        }.start()
+    }
+
+    private fun versionParts(tag: String): List<Int> =
+        tag.trim().removePrefix("v").split(".").map { it.filter { c -> c.isDigit() }.toIntOrNull() ?: 0 }
+
+    private fun isNewer(tag: String): Boolean {
+        val remote = versionParts(tag)
+        val local = versionParts(TODEGRAM_VERSION)
+        for (i in 0 until maxOf(remote.size, local.size)) {
+            val r = remote.getOrElse(i) { 0 }
+            val l = local.getOrElse(i) { 0 }
+            if (r != l) return r > l
+        }
+        return false
+    }
+
+    /** Shows an update popup when a newer release is pushed to our GitHub repo. */
+    fun maybeShowGitHubUpdate(activity: LaunchActivity) {
+        if (gitHubUpdateChecked || ParanoiaHelper.isDisguised()) return
+        if (System.currentTimeMillis() - InuConfig.UPDATE_LAST_CHECK_MS.value < CHECK_INTERVAL_MS) return
+        gitHubUpdateChecked = true
+        loadGitHubReleases { releases ->
+            InuConfig.UPDATE_LAST_CHECK_MS.value = System.currentTimeMillis()
+            val latest = releases?.firstOrNull() ?: return@loadGitHubReleases
+            if (!isNewer(latest.tag) || activity.isFinishing) return@loadGitHubReleases
+            val version = latest.tag.removePrefix("v")
+            AlertDialog.Builder(activity)
+                .setTitle(LocaleController.getString(R.string.InuUpdateAvailable))
+                .setMessage(
+                    LocaleController.formatString(R.string.InuUpdateAvailableInfo, version) +
+                        if (latest.body.isNotBlank()) "\n\n" + latest.body.trim() else ""
+                )
+                .setPositiveButton(LocaleController.getString(R.string.InuUpdateNow)) { _, _ ->
+                    val url = latest.apkUrl
+                        ?: "https://github.com/shivrajtode/Todegram/releases/latest/download/Todegram.apk"
+                    runCatching {
+                        activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                    }
+                }
+                .setNegativeButton(LocaleController.getString(R.string.InuUpdateLater), null)
+                .show()
+        }
+    }
 }
