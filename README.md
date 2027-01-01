@@ -60,13 +60,6 @@ Control what other people can see, all from **Todegram Settings → Ghost Mode**
 Plus the many tweaks and fixes that come with the Inugram patchset — see
 [FEATURES.md](FEATURES.md) for the full list.
 
-## Screenshots
-
-| Todegram Settings | Ghost Mode | Download by Link |
-|:---:|:---:|:---:|
-| <img src="assets/screenshots/settings.png" width="240" alt="Todegram Settings"> | <img src="assets/screenshots/ghost-mode.png" width="240" alt="Ghost Mode"> | <img src="assets/screenshots/download-by-link.png" width="240" alt="Download by Link"> |
-| **App Icons** | **Plugins** | **What's New** |
-| <img src="assets/screenshots/app-icons.png" width="240" alt="App Icon picker"> | <img src="assets/screenshots/plugins.png" width="240" alt="Plugins"> | <img src="assets/screenshots/whats-new.png" width="240" alt="What's New update popup"> |
 
 ## Download
 
