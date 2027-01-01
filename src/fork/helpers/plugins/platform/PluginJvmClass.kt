@@ -67,11 +67,32 @@ internal object PluginJvmClass {
 
         fun invoke(self: Any?, args: Array<Any?>): Any? {
             if (closed && returnType == Void.TYPE) return null
-            check(!closed) { "defineClass: plugin has unloaded" }
-            return runBudgeted {
-                val result = callback?.invoke(owner, self ?: owner, args)
-                if (returnType == Void.TYPE) null else convert(result, returnType, "result")
+            if (closed) return defaultValue()
+            // A plugin hook must never crash the app (e.g. a plugin Runnable run
+            // from UniversalAdapter.update after a download completed). Log and
+            // return a safe default instead of propagating the exception.
+            return try {
+                runBudgeted {
+                    val result = callback?.invoke(owner, self ?: owner, args)
+                    if (returnType == Void.TYPE) null else convert(result, returnType, "result")
+                }
+            } catch (t: Throwable) {
+                android.util.Log.e("TodegramPlugins", "Plugin method failed, ignoring", t)
+                defaultValue()
             }
+        }
+
+        private fun defaultValue(): Any? = when (returnType) {
+            Void.TYPE -> null
+            java.lang.Boolean.TYPE -> false
+            java.lang.Byte.TYPE -> 0.toByte()
+            java.lang.Short.TYPE -> 0.toShort()
+            Integer.TYPE -> 0
+            java.lang.Long.TYPE -> 0L
+            java.lang.Float.TYPE -> 0f
+            java.lang.Double.TYPE -> 0.0
+            Character.TYPE -> '\u0000'
+            else -> null
         }
 
         fun getSuperArguments(args: Array<Any?>): Array<Any?> {

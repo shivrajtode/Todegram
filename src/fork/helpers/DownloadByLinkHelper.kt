@@ -49,6 +49,8 @@ object DownloadByLinkHelper {
         @Volatile var loaded: Long = 0
         @Volatile var total: Long = 0
         @Volatile var paused: Boolean = false
+        @Volatile var deleted: Boolean = false
+        @Volatile var lastNotifiedPercent: Int = -1
         val percent: Int get() = if (total > 0) (loaded * 100 / total).toInt().coerceIn(0, 100) else 0
     }
 
@@ -140,7 +142,28 @@ object DownloadByLinkHelper {
     }
 
     fun deleteHistory(entry: HistoryEntry) {
-        saveHistory(history().filterNot { it.link == entry.link && it.name == entry.name && it.timeMs == entry.timeMs })
+        // Fully delete: every history record for this file AND the file itself,
+        // so it cannot reappear as already-downloaded on the next download.
+        history().filter { it.link == entry.link && it.name == entry.name }
+            .forEach { e -> e.path.takeIf { it.isNotEmpty() }?.let { runCatching { File(it).delete() } } }
+        entry.path.takeIf { it.isNotEmpty() }?.let { runCatching { File(it).delete() } }
+        saveHistory(history().filterNot { it.link == entry.link && it.name == entry.name })
+        notifyListeners()
+    }
+
+    /** Delete an active or paused download: cancel transfer, drop partial file and history. */
+    fun deleteActive(download: ActiveDownload) {
+        download.deleted = true
+        val loader = FileLoader.getInstance(download.account)
+        download.document?.let { runCatching { loader.cancelLoadFile(it, true) } }
+        download.photoSize?.let { runCatching { loader.cancelLoadFile(it, true) } }
+        synchronized(active) { active.remove(download.fileName) }
+        runCatching { loader.getPathToMessage(download.parent.messageOwner)?.delete() }
+        download.document?.let { doc ->
+            runCatching { loader.getPathToAttach(doc, true)?.delete() }
+            runCatching { loader.getPathToAttach(doc, false)?.delete() }
+        }
+        saveHistory(history().filterNot { it.link == download.link && it.name == download.displayName })
         notifyListeners()
     }
 
@@ -336,6 +359,7 @@ object DownloadByLinkHelper {
         val observer = object : NotificationCenter.NotificationCenterDelegate {
             override fun didReceivedNotification(id: Int, acc: Int, vararg args: Any?) {
                 if (args.getOrNull(0) as? String != fileName) return
+                if (activeDownload.deleted) return
                 when (id) {
                     NotificationCenter.fileLoadProgressChanged -> {
                         val loaded = args.getOrNull(1) as? Long ?: return
@@ -345,7 +369,12 @@ object DownloadByLinkHelper {
                         if (!activeDownload.paused) {
                             onStatus("$displayName — ${activeDownload.percent}%")
                         }
-                        notifyListeners()
+                        // Throttle UI updates to whole-percent changes; notifying on
+                        // every chunk made the Pause/Resume button text flicker/overlap.
+                        if (activeDownload.percent != activeDownload.lastNotifiedPercent) {
+                            activeDownload.lastNotifiedPercent = activeDownload.percent
+                            notifyListeners()
+                        }
                     }
                     NotificationCenter.fileLoaded -> {
                         if (activeDownload.paused) return

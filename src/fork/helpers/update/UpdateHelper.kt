@@ -658,7 +658,7 @@ object UpdateHelper {
     // ---- Todegram GitHub releases: What's New changelogs + update popup ----
 
     /** Version of this build; bump together with every GitHub release tag. */
-    const val TODEGRAM_VERSION = "1.0.7"
+    const val TODEGRAM_VERSION = "1.0.8"
     private const val GITHUB_RELEASES_URL =
         "https://api.github.com/repos/shivrajtode/Todegram/releases?per_page=20"
 
